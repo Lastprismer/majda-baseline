@@ -8,27 +8,33 @@ When someone asked me to look into Alibaba's BermudaScope, a result on a 17-year
 
 I tried it once. I found the references the model needed. When it gave me a proof I couldn't follow, I handed the workspace to Codex and asked for a Lean 4 formalization. Here are the inputs, the work in between, and what you can check for yourself.
 
-## Start with two pages
+## How far did GPT get?
 
-Open [Problem 10.1 on page 44 of the BermudaScope paper](https://github.com/BermudaScope-AI/MajdaGradientBlowup/blob/741a7332556bbdbc01896792cf5228c1a8dfb7ae/paper/paper.pdf#page=44) alongside [these twelve lines of Lean](lean/Majda/Problem101.lean#L26-L37).
+**In round one, GPT wrote down a counterexample to the same gradient estimate. In the next two rounds it changed constructions and answered a question the BermudaScope paper leaves open.** Codex formalized the second construction in Lean 4.
 
-Can a solution stay in one fixed compact set while its spatial gradient blows up in finite time, even with the stronger initial regularity in Majda's original question?
+Picture a curve changing over time. Can its slope grow arbitrarily large in finite time while its height stays bounded? Li's 2009 estimate offered one route to Majda's 1984 conjecture. They put different restrictions on the starting curve.
 
-**The formalized example gives a yes.** You can watch it happen at a single point. At the origin, the length of the spatial derivative is
+| Stage | Result |
+| --- | --- |
+| **BermudaScope** takes up [Li's 2009 gradient estimate](https://www.math.ualberta.ca/ijnam/Volume-6-2009/No-3-09/2009-03-11.pdf#page=8) | The initial height and slope must be bounded. The authors put wave packets far apart. At each fixed location the slope stays bounded. Across the whole line, ever more distant packets produce arbitrarily large slopes. |
+| **GPT, round 1** tackles [the same estimate](experiment/chat/chat-1.txt) | The [manuscript](math/li_constant_spectrum_counterexample.md) also assembles wave packets. The equations and error estimates differ, but the amplification mechanism inside each packet is closely related. This argument was never formalized here. |
+| **GPT, rounds 2 and 3** pursues [Majda's 1984 conjecture](math/majda_1984_resolution.md) | A different system and solution meet the stronger initial conditions in the book. You can watch the slope diverge at **one fixed point**, $x=0$. [This is the construction checked in Lean.](lean/Majda/Counterexample.lean#L73) |
 
-$$
-\lVert \partial_x U(t,0)\rVert = \frac{\sqrt{2}}{1-t}, \qquad 0\le t<1.
-$$
+**What did the follow-up add?** [BermudaScope's own account](https://github.com/BermudaScope-AI/MajdaGradientBlowup/blob/741a7332556bbdbc01896792cf5228c1a8dfb7ae/README.md) explains the gap. Their initial data are smooth around each point. But slide a window of fixed width along the line and the integral of the squared second derivative inside it has no common bound. Majda's hypothesis requires such uniform control. An example outside that class leaves the original claim intact.
 
-The comparison came later. On **5 December 2026**, I asked first about Li (2009), then about Majda (1984). The [Lean development from that day](lean/Majda/Counterexample.lean#L71) addresses the universal last sentence of Majda's (3.31). On **23 December**, while preparing this repository, we [derived the spatial-gradient statement](lean/Majda/Problem101.lean) explicitly from the earlier proof. The `dec05-proof` tag preserves the earlier Lean sources.
+On [page 44 of their paper](https://github.com/BermudaScope-AI/MajdaGradientBlowup/blob/741a7332556bbdbc01896792cf5228c1a8dfb7ae/paper/paper.pdf#page=44), Proposition 9.1 establishes the exclusion. **Problem 10.1** then asks whether a counterexample inside the class exists. [These twelve lines of Lean](lean/Majda/Problem101.lean#L26-L37) give a **yes**. The new example meets both sets of initial conditions, so it answers both questions.
 
-The BermudaScope example works on the whole three-dimensional state space. This one uses an open neighborhood, as allowed in Problem 10.1. The meaning of *typically* in Majda and additional requirements such as strictly convex entropy remain separate questions. [Compare the hypotheses and conclusions line by line.](COMPARISON.md)
+Look at the [third component](lean/Majda/Blowup.lean#L15-L20) of the solution. It stays between $-1$ and $1$. At the origin its value stays at zero. Its slope grows from 1 to 10, 100 and 1000 as time goes from 0 to 0.9, 0.99 and 0.999. The [spatial derivative of the full vector](lean/Majda/CenterRate.lean#L14-L16) has length $\sqrt{2}/(1-t)$ there. The hard part is showing that a single system satisfying the book's hypotheses actually produces this solution.
+
+The [proof from 5 December 2026](lean/Majda/Counterexample.lean#L89-L93) gives a counterexample to the universal last sentence of Majda's (3.31), which rules out this catastrophe for every smooth datum. On **23 December**, while preparing the repository, we [derived the exact Problem 10.1 statement](lean/Majda/Problem101.lean#L38-L44) from that work. The `dec05-proof` tag preserves the earlier Lean sources.
+
+**The advance over the paper is a counterexample with the required initial regularity and blowup at a fixed point.** BermudaScope's system has the required properties on the whole three-dimensional state space. Ours has them on an open neighborhood, which Problem 10.1 permits. One example also leaves the word *typically* in Majda's conjecture open to interpretation. We make no claim of priority. [Compare the methods and the hypotheses.](COMPARISON.md)
 
 ## Follow the experiment
 
 | What to look for | Where to look |
 | --- | --- |
-| How much of the solution was in the prompt? | [First prompt](experiment/chat/chat-1.txt) and [answer](experiment/chat/reply-1.txt). That first wave-packet argument was never formalized here. |
+| How much of the solution was in the prompt? | [First prompt](experiment/chat/chat-1.txt) and [answer](experiment/chat/reply-1.txt). Compare the prompt with the [wave-packet equations](math/li_constant_spectrum_counterexample.md#L186-L217). |
 | What changed when the model got the book? | [Round two](experiment/chat/reply-2.txt) left the scope uncertain. [Round three](experiment/chat/reply-3.txt) corrected the section number, checked the hypotheses and gave the [main construction](math/implicit_flux_counterexample.md). |
 | What went wrong in Lean? | At [event 462](experiment/codex/events.jsonl#L462) the build succeeds and the axiom audit fails. At [465](experiment/codex/events.jsonl#L465) Codex fixes a type annotation and reruns the checks. |
 | What was left unfinished? | [Round four](experiment/chat/chat-4.txt) includes a request for Qu (2011) and my reply. The [supplements](math/supplement/README.md) include the follow-up calculations and their limits. |
