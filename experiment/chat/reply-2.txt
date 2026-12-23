@@ -1,0 +1,907 @@
+这次取得了一个实质上更强的结果：**可以把上一轮“无穷远处的范数爆破”，推进为固定有限空间点的梯度爆破，而且初值可以取为一个固定的 \(C_c^\infty\) 函数。**
+
+准确地说，我得到下面的定理。
+
+> **定理：一般开状态域上的反例。**  
+> 存在固定连通开集 \(\widehat\Omega\subset\mathbb R^3\)、固定实解析通量
+> \[
+> \widehat F:\widehat\Omega\longrightarrow\mathbb R^3
+> \]
+> 和固定初值 \(v_0\in C_c^\infty(\mathbb R;\mathbb R^3)\)，使得：
+> \[
+> \operatorname{spec}D\widehat F(v)=\{-1,0,1\}
+> \qquad(v\in\widehat\Omega),
+> \]
+> 而守恒律
+> \[
+> v_t+\partial_x\widehat F(v)=0,\qquad v(0,x)=v_0(x)
+> \]
+> 有经典解定义于全部 \(0\le t<1,\ x\in\mathbb R\)，其所有解值始终属于一个固定紧集
+> \[
+> \widehat K\Subset\widehat\Omega,
+> \]
+> 但在固定空间点 \(x=0\)，
+> \[
+> \boxed{\quad |v_x(t,0)|=\frac{\sqrt2}{1-t}\longrightarrow\infty.\quad}
+> \]
+
+三个特征值都是常数，因此系统当然完全线性退化。初值属于每个通常的 \(H^s(\mathbb R)\)，不再依赖低正则性或不衰减初值。
+
+**不过，有一项重要的范围限定必须放在前面：这个系统定义在一个环形开状态域上。** 我还证明了，这个具体系统无法保持严格双曲性延拓到包含全部解值的凸状态域，也不具有覆盖全部解值的严格凸熵。因此，我把已经完成的结论表述为“一般开状态域上的紧状态延拓命题的反例”，不把它无条件地宣布为所有可能约定下的 Majda 原始猜想的最终解决。
+
+Li 2009 第 5 节转述 Majda 猜想时，强调的正是“完全线性退化系统应保持光滑，除非解逃离所有紧状态集”；第 4 节则把问题写成有界性推出梯度估计的形式。下面的构造针对这一明确命题。[math.ualberta.ca](https://www.math.ualberta.ca/ijnam/Volume-6-2009/No-3-09/2009-03-11.pdf) 原书公开介绍允许开状态空间，第 3 章公开摘要也明确包括 \(H^s\) 和 \(H^s_{\rm ul}\) 初值；但我没有取得原书 §3.5 的完整正文，因此仍保留对其中全部隐含约定的核对限制。[Springer Nature Link](https://link.springer.com/book/10.1007/978-1-4612-1116-7)
+
+下面给出构造和证明。
+
+---
+
+## 一、核心精确解：有界状态中的无限旋转
+
+令
+\[
+\tau=1-t>0,\qquad w=\tau+ix,
+\]
+在右半平面上选择解析对数，定义
+\[
+z(t,x)=w^i=\exp(i\operatorname{Log}w).
+\]
+考虑三分量函数
+\[
+\boxed{
+\bar u(t,x)=
+\left(
+\Re(\tau+ix)^i,\;
+\Im(\tau+ix)^i,\;
+\frac{x}{\sqrt{\tau^2+x^2}}
+\right).
+}
+\tag{1}
+\]
+
+写成状态坐标：
+\[
+\theta=\arctan(x/\tau),\qquad
+\phi=\frac12\log(\tau^2+x^2).
+\]
+则
+\[
+z=e^{-\theta}e^{i\phi},
+\qquad
+\frac{x}{\sqrt{\tau^2+x^2}}=\sin\theta.
+\]
+
+因此，定义
+\[
+G(\theta,\phi,n)
+=
+\left(
+e^{-\theta}\cos\phi,\;
+e^{-\theta}\sin\phi,\;
+\sin\theta+n
+\right),
+\tag{2}
+\]
+便有
+\[
+\bar u(t,x)=G(\theta,\phi,0).
+\]
+
+这里 \(\phi\in\mathbb S^1\) 是圆周变量。所有解值都在固定紧曲面
+\[
+K=
+\left\{
+G(\theta,\phi,0):
+-\frac\pi2\le\theta\le\frac\pi2,\;
+\phi\in\mathbb S^1
+\right\}
+\tag{3}
+\]
+中。
+
+我们先在这个曲面上规定通量：
+\[
+\boxed{
+F(G(\theta,\phi,0))
+=
+\left(
+e^{-\theta}\sin\phi,\;
+-e^{-\theta}\cos\phi,\;
+\cos\theta
+\right).
+}
+\tag{4}
+\]
+
+这样，在精确解上，
+\[
+F_1(\bar u)+iF_2(\bar u)=-iz,
+\qquad
+F_3(\bar u)=\frac{\tau}{\sqrt{\tau^2+x^2}}.
+\]
+
+直接求导得到
+\[
+z_t=-iw^{i-1},\qquad z_x=-w^{i-1},
+\]
+所以
+\[
+z_t+\partial_x(-iz)=0.
+\]
+第三分量满足
+\[
+\partial_t\frac{x}{\sqrt{\tau^2+x^2}}
+=
+\frac{x\tau}{(\tau^2+x^2)^{3/2}},
+\]
+\[
+\partial_x\frac{\tau}{\sqrt{\tau^2+x^2}}
+=
+-\frac{x\tau}{(\tau^2+x^2)^{3/2}}.
+\]
+因此，只要曲面通量能延拓为合适的开集通量，就有
+\[
+\bar u_t+\partial_xF(\bar u)=0.
+\]
+
+### 梯度爆破已经完全显式
+
+在 \(x=0\)，
+\[
+\bar u(t,0)
+=
+(\cos\log\tau,\sin\log\tau,0),
+\]
+而
+\[
+\boxed{
+\bar u_x(t,0)
+=
+\frac1\tau
+(-\cos\log\tau,-\sin\log\tau,1).
+}
+\tag{5}
+\]
+于是
+\[
+|\bar u_x(t,0)|=\frac{\sqrt2}{\tau}.
+\]
+
+同时，
+\[
+|\bar u(t,x)|\le\sqrt{e^\pi+1},
+\]
+并且
+\[
+\frac{\sqrt2}{1-t}
+\le
+\|\bar u_x(t)\|_\infty
+\le
+\frac{\sqrt{e^\pi+1}}{1-t}.
+\tag{6}
+\]
+
+关键剩余任务是：**把曲面上的通量数据，延拓成一个真正严格双曲、具有恒定特征值的守恒律通量。**
+
+---
+
+## 二、把通量延拓成固定的解析恒谱系统
+
+这一部分是构造的核心。真正保证双曲性的是通量在曲面法向上的导数；只知道式 (4) 的曲面值，还不足以判断全空间 Jacobian 的谱。
+
+记
+\[
+r=e^{-\theta},\qquad c=\cos\theta,\qquad s=\sin\theta,
+\]
+以及正交标架
+\[
+e_r=(\cos\phi,\sin\phi,0)^T,
+\quad
+e_\phi=(-\sin\phi,\cos\phi,0)^T,
+\quad
+e_z=(0,0,1)^T.
+\]
+令
+\[
+E(\phi)=[e_r,e_\phi,e_z].
+\]
+
+将未知通量写成
+\[
+F(G(\theta,\phi,n))
+=
+E(\phi)B(\theta,n),
+\qquad
+B=(\alpha,\beta,\gamma)^T.
+\tag{7}
+\]
+初始曲面数据为
+\[
+B(\theta,0)=(0,-r,c)^T.
+\tag{8}
+\]
+
+这样，角变量的周期性由公式直接保证；解析延拓只涉及两个自变量 \((\theta,n)\)。
+
+### 2.1 曲面上的法向补全
+
+设
+\[
+A=DF,\qquad p=B_n.
+\]
+在 \(n=0\) 上，链式法则给出
+\[
+E^TAE=
+\begin{pmatrix}
+cp_1/r&1&p_1\\
+cp_2/r-1&0&p_2\\
+cp_3/r+s/r&0&p_3
+\end{pmatrix}.
+\tag{9}
+\]
+
+计算三个特征多项式系数：
+\[
+\operatorname{tr}A=\frac c r p_1+p_3,
+\]
+\[
+\sigma_2(A)=1-\frac{sp_1+cp_2}{r},
+\]
+\[
+\det A=p_3+\frac s r p_2.
+\tag{10}
+\]
+这里 \(\sigma_2\) 是二阶主子式之和。
+
+要求
+\[
+\operatorname{tr}A=0,\qquad
+\sigma_2(A)=-1,\qquad
+\det A=0,
+\tag{11}
+\]
+便唯一得到
+\[
+\boxed{p=(2rs,\,2rc,\,-2cs)^T.}
+\tag{12}
+\]
+
+更重要的是，这三个约束对未知法向导数 \(p\) 的 Jacobian 为
+\[
+M_0=
+\begin{pmatrix}
+c/r&0&1\\
+-s/r&-c/r&0\\
+0&s/r&1
+\end{pmatrix},
+\]
+且
+\[
+\boxed{\det M_0=-\frac1{r^2}\ne0.}
+\tag{13}
+\]
+
+这在 \(\theta=\pm\pi/2\) 处仍然成立。因此不存在端点退化。
+
+### 2.2 完整的固定通量定义
+
+为了使通量定义可以逐项复核，下面写出法向 Cauchy 方程。
+
+令
+\[
+a=-r^{-1}B_\theta,\qquad
+b=r^{-1}(-\beta,\alpha,0)^T,\qquad
+d=c/r.
+\]
+对任意列向量 \(a,b\)，定义
+\[
+M(a,b,d)=
+\begin{pmatrix}
+d&0&1\\
+db_2-a_3&-db_1-b_3&a_1+b_2\\
+(a\times b)_1&(a\times b)_2&(a\times b)_3
+\end{pmatrix},
+\]
+\[
+q(a,b)=
+\begin{pmatrix}
+-a_1-b_2\\
+-1-a_1b_2+b_1a_2\\
+0
+\end{pmatrix}.
+\]
+
+**固定通量由以下固定解析 Cauchy 问题定义：**
+\[
+\boxed{
+B_n=M(a,b,d)^{-1}q(a,b),
+\qquad
+B(\theta,0)=(0,-e^{-\theta},\cos\theta)^T.
+}
+\tag{14}
+\]
+
+验证它的谱意义很直接。一般情况下，
+\[
+E^TAE=[a+dp,\ b,\ p],
+\qquad p=B_n.
+\]
+三个谱不变量分别为
+\[
+\operatorname{tr}A=a_1+b_2+dp_1+p_3,
+\]
+\[
+\begin{aligned}
+\sigma_2(A)
+={}&a_1b_2-b_1a_2\\
+&+(db_2-a_3)p_1+(-db_1-b_3)p_2
+ +(a_1+b_2)p_3,
+\end{aligned}
+\]
+\[
+\det A=(a\times b)\cdot p.
+\]
+因此，式 (14) 在整个存在域上精确等价于式 (11)。
+
+由此，
+\[
+\boxed{
+\det(\mu I-DF)=\mu^3-\mu,
+\qquad
+\operatorname{spec}DF=\{-1,0,1\}.
+}
+\tag{15}
+\]
+
+### 2.3 解析存在与统一状态邻域
+
+式 (13) 保证右端在初始一阶数据附近解析，因此标准 Cauchy–Kowalevski 定理适用。
+
+在稍大的区间 \(\theta\in(-2,2)\) 上给定初始数据，再对紧区间
+\[
+[-7/4,7/4]
+\]
+作有限覆盖，可以取得一个统一的正数 \(\varepsilon\)，使唯一解析解定义于
+\[
+|\theta|<7/4,\qquad |n|<\varepsilon.
+\]
+相邻局部解由解析唯一性相同。
+
+定义
+\[
+\Omega
+=
+G\left(
+(-7/4,7/4)\times\mathbb S^1\times(-\varepsilon,\varepsilon)
+\right).
+\tag{16}
+\]
+式 (7)、(14) 给出一个单值、固定、实解析通量
+\[
+F:\Omega\to\mathbb R^3.
+\]
+由于
+\[
+\frac\pi2<\frac74,
+\]
+有
+\[
+K\Subset\Omega.
+\]
+
+所以，精确解的所有状态都严格保持在光滑严格双曲区域内部。
+
+这里的通量不是一族待调参数的系统，也不是只规定了曲面上的 Jacobian：**一个明确、唯一的解析 Cauchy 问题已经确定了整个通量的解析 germ。** 完整报告还给出了法向 Taylor 递推和定义域宽度的一次性确定规则。
+
+---
+
+## 三、初值已经很光滑，但还可以进一步做到紧支撑
+
+精确解的初值为
+\[
+\bar u_0(x)
+=
+\left(
+\Re(1+ix)^i,\;
+\Im(1+ix)^i,\;
+\frac{x}{\sqrt{1+x^2}}
+\right).
+\tag{17}
+\]
+
+对任意整数 \(m\ge0\)，
+\[
+\partial_x^m(1+ix)^i
+=
+i^m\prod_{j=0}^{m-1}(i-j)(1+ix)^{i-m},
+\]
+所以
+\[
+\left|\partial_x^m(1+ix)^i\right|
+\le
+e^{\pi/2}
+\prod_{j=0}^{m-1}\sqrt{1+j^2}
+(1+x^2)^{-m/2}.
+\tag{18}
+\]
+第三分量的各阶导数也一致有界。
+
+因此，
+\[
+\bar u_0\in BUC^\infty.
+\]
+各阶导数都一致连续，因为下一阶导数有界。上一轮构造中涉及的非一致连续导数问题，在这里已经消失。
+
+不过，式 (17) 在无穷远不趋于一个常数。为了直接进入通常的 \(H^s\) 初值框架，还需要下面的局部化。
+
+---
+
+## 四、严格局部化到一个固定的 \(C_c^\infty\) 初值
+
+这一步需要控制中央区域以外的解，不能仅把初值截断后假定外部不会出问题。
+
+### 4.1 小梯度解可以统一存在到时间 \(2\)
+
+设
+\[
+u_*=(1,0,0)=G(0,0,0).
+\]
+固定足够小的 \(\rho>0\)，使
+\[
+K_{2\rho}
+:=
+\{u:\operatorname{dist}(u,K)\le2\rho\}
+\Subset\Omega.
+\]
+
+三个谱投影是全局单值的多项式：
+\[
+P_i(u)
+=
+\prod_{j\ne i}
+\frac{A(u)-\lambda_jI}{\lambda_i-\lambda_j},
+\qquad
+\lambda_i\in\{-1,0,1\}.
+\]
+它们满足
+\[
+\sum_iP_i=I,\qquad P_iA=\lambda_iP_i.
+\]
+
+系统有显式正定对称化子
+\[
+S(u)=\sum_iP_i(u)^TP_i(u),
+\]
+因为
+\[
+S\ge\frac13I,\qquad
+SA=\sum_i\lambda_iP_i^TP_i
+\]
+对称。
+
+因此通常的光滑双曲系统局部存在理论适用；这里不需要凸熵。
+
+对任一经典解，记
+\[
+q=u_x,\qquad w_i=P_i(u)q,\qquad
+D_i=\partial_t+\lambda_i\partial_x.
+\]
+直接微分得到精确恒等式
+\[
+\boxed{
+D_iw_i
+=
+DP_i[(\lambda_iI-A)q]q
+-
+P_iDA[q]q.
+}
+\tag{19}
+\]
+
+令
+\[
+M(t)=\max_i\|w_i(t)\|_\infty.
+\]
+由于 \(q=\sum_iw_i\)，在状态位于 \(K_{2\rho}\) 时，
+\[
+M(t)\le M(0)+C_0\int_0^tM(s)^2\,ds.
+\]
+于是
+\[
+M(t)\le\frac{M(0)}{1-C_0M(0)t}.
+\tag{20}
+\]
+
+另一方面，
+\[
+|u_t|=|Au_x|\le C_2M(t),
+\]
+所以
+\[
+|u(t,x)-u(0,x)|
+\le C_2\int_0^tM(s)\,ds.
+\tag{21}
+\]
+
+因此存在一个固定阈值 \(\delta_*>0\)，仅依赖固定通量和紧状态邻域，使得：
+
+> 若初值是 \(u_*\) 的光滑紧支撑扰动、初始值域在 \(K\) 内，并满足
+> \[
+> \|u_0'\|_\infty\le\delta_*,
+> \]
+> 则解至少存在到时间 \(2\)，梯度有统一界，且状态保持在 \(K_\rho\) 内。
+
+证明是式 (20)–(21) 的直接自举，加上标准的“紧状态范围与有界梯度”延拓判据。完整报告给出了由系数范数确定的显式 \(\delta_*\)。
+
+### 4.2 固定截断函数与固定长度
+
+取具体光滑阶跃函数
+\[
+\omega(s)=
+\begin{cases}
+e^{-1/s},&s>0,\\
+0,&s\le0,
+\end{cases}
+\qquad
+\zeta(s)=
+\frac{\omega(s)}{\omega(s)+\omega(1-s)}.
+\]
+定义
+\[
+\chi_{\rm out}(s)
+=
+1-\zeta\!\left(\frac{s^2-9}{7}\right),
+\qquad
+\chi_{\rm in}(s)=\zeta(2s-1).
+\]
+于是：
+
+- \(\chi_{\rm out}=1\) 于 \([-3,3]\)，在 \([-4,4]\) 外为零；
+- \(\chi_{\rm in}=0\) 于 \(s\le1/2\)，在 \(s\ge1\) 时为一。
+
+记
+\[
+\theta_0(x)=\arctan x,\qquad
+\psi_0(x)=\frac12\log(1+x^2).
+\]
+对整数 \(L\ge2\)，定义主初值
+\[
+\Phi_L(x)
+=
+G\left(
+\chi_{\rm out}(x/L)\theta_0(x),\;
+\chi_{\rm out}(x/L)\psi_0(x),\;
+0
+\right).
+\tag{22}
+\]
+它在 \([-3L,3L]\) 上等于精确初值，在 \([-4L,4L]\) 外等于同一个 \(u_*\)，而且全部初始状态仍在 \(K\) 内。
+
+再定义左右辅助数据
+\[
+\alpha_L^\pm(x)
+=
+\chi_{\rm in}(\pm x/L)\chi_{\rm out}(x/L),
+\]
+\[
+\Phi_L^\pm(x)
+=
+G\left(
+\alpha_L^\pm\theta_0,\;
+\alpha_L^\pm\psi_0,\;
+0
+\right).
+\tag{23}
+\]
+它们的非恒定部分位于 \(L/2\le|x|\le4L\)，直接求导得到
+\[
+\max_\pm\|(\Phi_L^\pm)'\|_\infty
+\le
+C\frac{1+\log L}{L}
+\longrightarrow0.
+\tag{24}
+\]
+
+现在选择**一个固定整数**
+\[
+\boxed{
+L_*=
+\min\left\{
+L\in\mathbb N:L\ge2,\;
+\max_\pm\|(\Phi_L^\pm)'\|_\infty\le\delta_*
+\right\}.
+}
+\tag{25}
+\]
+它确实存在。此后固定 \(L=L_*\)，不再取任何 \(L\to\infty\) 极限。
+
+### 4.3 用有限传播得到真正的光滑拼接
+
+小梯度引理给出辅助解 \(u^\pm\)，它们存在到时间 \(2\)，值域在 \(K_\rho\) 内。
+
+初始时，
+\[
+u^+(0,x)=\bar u_0(x)\quad(L\le x\le3L),
+\]
+\[
+u^-(0,x)=\bar u_0(x)\quad(-3L\le x\le-L).
+\]
+由于所有特征速度都在 \([-1,1]\)，有限传播给出
+\[
+u^+(t,x)=\bar u(t,x)
+\quad\text{当 }L+t<x<3L-t,
+\]
+\[
+u^-(t,x)=\bar u(t,x)
+\quad\text{当 }-3L+t<x<-L-t.
+\]
+
+这些区域在全部 \(0\le t<1\) 时，都包含固定接缝 \(x=\pm2L\) 的开邻域。定义
+\[
+u_L(t,x)=
+\begin{cases}
+u^-(t,x),&x\le-2L,\\
+\bar u(t,x),&|x|\le2L,\\
+u^+(t,x),&x\ge2L.
+\end{cases}
+\tag{26}
+\]
+三段在开重叠区域相同，因此这是光滑经典解，初值恰为 \(\Phi_L\)。
+
+全部解值属于同一固定紧集 \(K_\rho\Subset\Omega\)，并且中央梯度仍满足
+\[
+|u_{L,x}(t,0)|=\frac{\sqrt2}{1-t}.
+\]
+
+最后平移常数背景：
+\[
+v=u_L-u_*,
+\qquad
+\widehat F(v)=F(v+u_*)-F(u_*).
+\]
+那么
+\[
+\boxed{
+v_0(x)=
+G\left(
+\chi_{\rm out}(x/L_*)\arctan x,\;
+\frac12\chi_{\rm out}(x/L_*)\log(1+x^2),\;
+0
+\right)-(1,0,0)
+}
+\tag{27}
+\]
+就是所要求的**一组固定初始数据**，而且
+\[
+v_0\in C_c^\infty(\mathbb R;\mathbb R^3).
+\]
+
+这完成了开头定理的证明。
+
+---
+
+## 五、还可以精确描述其他梯度范数
+
+在中央精确解区域，令 \(\xi=x/\tau\)，则
+\[
+|\bar u_x(t,x)|=\tau^{-1}g(\xi),
+\]
+其中
+\[
+g(\xi)^2
+=
+\frac{e^{-2\arctan\xi}}{1+\xi^2}
++
+\frac1{(1+\xi^2)^3}.
+\]
+
+对于 \(1<p<\infty\)，
+\[
+I_p:=\int_{\mathbb R}g(\xi)^p\,d\xi
+\]
+正且有限。左右辅助解光滑存在到时间 \(2\)，其梯度贡献一致有界，因此
+\[
+\boxed{
+\|v_x(t)\|_p
+\sim
+I_p^{1/p}(1-t)^{1/p-1}.
+}
+\tag{28}
+\]
+
+特别地，
+\[
+I_2=\sinh\pi+\frac{3\pi}{8},
+\]
+所以
+\[
+\|v_x(t)\|_2
+\sim
+\sqrt{\sinh\pi+3\pi/8}\,(1-t)^{-1/2}.
+\]
+
+当 \(p=1\) 时，
+\[
+g(\xi)\sim
+\begin{cases}
+e^{-\pi/2}/\xi,&\xi\to+\infty,\\
+e^{\pi/2}/|\xi|,&\xi\to-\infty,
+\end{cases}
+\]
+从而
+\[
+\boxed{
+\|v_x(t)\|_1
+=
+2\cosh(\pi/2)\log\frac1{1-t}+O(1).
+}
+\tag{29}
+\]
+
+所有这些渐近都对应式 (27) 的同一个固定初值。
+
+---
+
+## 六、为什么还不能无条件宣布所有版本的 Majda 猜想都解决了
+
+这里有三项需要分清的数学事实，其中前两项已经证明是本例的本质限制。
+
+### 6.1 这个具体系统无法严格双曲地延拓到凸状态域
+
+在中心状态圆周
+\[
+\Gamma(\phi)=(\cos\phi,\sin\phi,0)
+\]
+上，通量 Jacobian 为
+\[
+A(\Gamma(\phi))
+=
+E(\phi)A_*E(\phi)^{-1},
+\]
+其中
+\[
+A_*=
+\begin{pmatrix}
+0&1&0\\
+1&0&2\\
+0&0&0
+\end{pmatrix}.
+\tag{30}
+\]
+
+假设它能够连续延拓到该圆周张成的圆盘，并始终具有三个互异实特征值。
+
+将三个特征值排序。由于圆盘可缩，三个实特征线丛都平凡，可以选择连续特征标架
+\[
+R:D^2\to GL(3,\mathbb R).
+\]
+固定 \(A_*\) 的有序特征标架 \(R_0\)，圆周上必有
+\[
+R(\phi)=E(\phi)R_0D(\phi),
+\]
+其中 \(D(\phi)\) 是连续周期的可逆对角矩阵。固定各列符号后，可以令它的对角元全为正。
+
+正对角矩阵空间可缩，因此这个边界标架回路与
+\[
+E(\phi)R_0
+\]
+同伦，也就与完整的 \(2\pi\) 旋转回路同伦。
+
+但完整的 \(2\pi\) 旋转回路在
+\[
+GL^+(3,\mathbb R)\simeq SO(3)
+\]
+中不可缩：它在单位四元数双覆盖中的提升从 \(1\) 走到 \(-1\)。这与标架已经延拓到整个圆盘矛盾。
+
+因此：
+
+\[
+\boxed{\text{这个具体 Jacobian 无法严格双曲地填补中心状态圆盘。}}
+\]
+
+这个结论甚至允许延拓区域内的特征值不再是常数。任何包含 \(K\) 的凸状态域都包含该圆盘，所以简单地延拓或截断本例通量，不能解决凸域或全空间版本。
+
+### 6.2 本例不存在覆盖全部紧值域的严格凸熵
+
+这里“严格凸熵”指熵函数的 Hessian 处处正定。
+
+若 \(\eta\) 是这样的熵，则必要条件是
+\[
+D^2\eta\,A
+\quad\text{对称}.
+\tag{31}
+\]
+
+通量旋转等变。若这样的熵存在，可以在一个旋转不变的紧曲面邻域上对它作旋转平均，得到旋转不变的熵
+\[
+\eta=h(r,z),
+\]
+其 Hessian 仍正定，仍满足式 (31)。
+
+在柱坐标正交标架中，
+\[
+D^2\eta=
+\begin{pmatrix}
+h_{rr}&0&h_{rz}\\
+0&h_r/r&0\\
+h_{rz}&0&h_{zz}
+\end{pmatrix}.
+\tag{32}
+\]
+正定性要求
+\[
+h_{rr}>0,\qquad h_r/r>0.
+\]
+
+将式 (12) 代回式 (9)，比较
+\[
+(D^2\eta A)_{12}=(D^2\eta A)_{21},
+\]
+得到
+\[
+h_{rr}
+=
+(2\cos^2\theta-1)\frac{h_r}{r}.
+\tag{33}
+\]
+当 \(|\theta|>\pi/4\) 时，右边为负，左边为正，矛盾。
+
+所以，这个系统确实没有覆盖全部 \(K\) 的严格凸熵。它仍有前述正定对称化子；对称化子不必是一个熵函数的 Hessian。
+
+### 6.3 奇点处的状态没有终端极限
+
+在 \(x=0\)，
+\[
+\bar u(t,0)
+=
+(\cos\log(1-t),\sin\log(1-t),0).
+\]
+沿
+\[
+1-t=e^{-2\pi n}
+\]
+和
+\[
+1-t=e^{-(2\pi n+\pi)}
+\]
+两列时间，状态分别等于 \((1,0,0)\) 和 \((-1,0,0)\)。
+
+因此，这是一种**保持紧状态范围的无限旋转奇性**。它否定紧状态范围推出 \(C^1\) 延拓，但没有给出“状态连续收敛、仅梯度发散”的通常几何冲击。
+
+---
+
+## 七、已经完成的结果与下一阶段的具体障碍
+
+本次已经完成：
+
+- 一个固定的三分量实解析守恒律；
+- 全状态定义域内精确恒定的三个互异特征值；
+- 一个固定的 \(C_c^\infty\) 初值，因而属于所有 \(H^s\)；
+- 全空间、全部 \(0\le t<1\) 上的经典解；
+- 一个严格包含于双曲状态域内部的固定紧值域；
+- 固定有限空间点的精确梯度爆破率；
+- 紧支撑局部化的完整存在、有限传播和拼接证明；
+- 本例的凸域延拓障碍与凸熵障碍。
+
+仍未解决的加强版本是：
+
+1. **通量在凸状态域或整个 \(\mathbb R^n\) 上处处严格双曲。**  
+   三维本例的直接延拓已被拓扑论证排除。后续必须更换状态嵌入或增加维数。我已保留一个四维的局部构造记录：通过同时旋转两个平面，可以消除这里识别出的标架回路障碍；但尚未完成其凸域通量延拓。
+
+2. **系统具有覆盖全部解值的严格凸熵。**  
+   必须额外解决
+   \[
+   D^2\eta\,DF\ \text{对称}
+   \]
+   这一可积性条件。单纯构造正定对称化子不能满足这个要求。
+
+3. **状态在终端连续延拓而梯度爆破。**  
+   需要替换无限旋转机制，同时保留守恒形式和非特征的谱约束延拓。
+
+完整证明与复核材料已经保存：
+
+- [majda_finite_point_counterexample.md] [private-link]
+- [verify_majda_r3_counterexample.py] [private-link]
+
+远程研究记录位于 `[project-A]`，主报告在 `notes/`，验证脚本在 `scripts/`，另保留了局部化、拓扑障碍、局部存在理论审查及四维方向的推导。
+
+符号脚本的五组精确恒等式检查全部通过。它验证谱补全、非特征行列式、PDE 残差、中心梯度和熵兼容恒等式；CK 存在、有限传播、光滑拼接及拓扑障碍则由上述书面证明承担。

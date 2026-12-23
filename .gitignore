@@ -9,3 +9,4 @@ __pycache__/
 *.zip
 *.jsonl.zst
 .DS_Store
+/trace.html

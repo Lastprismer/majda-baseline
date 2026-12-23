@@ -1,0 +1,979 @@
+这次可以给出一个更明确的结论：**按照 Majda 原著 (3.31) 最后一句的量词，以及原著 (3.2a) 对奇性的定义，我们已经得到满足原书假设的固定反例。** 上一轮保留的“状态域是否必须凸、是否必须有凸熵、奇性时刻是否必须有连续终端状态”三项疑问，经核对原著，都不是该猜想明文要求的条件。
+
+同时，本轮取得了两项实质性的数学加强：
+
+- **完全消去了原构造中的 Cauchy–Kowalevski 步骤。** 现在，通量由三个显式标量方程、一个明确的根球，以及压缩率不超过 \(1/8\) 的迭代定义。
+- **构造了另一个具有 Nash 通量，即解析代数通量的反例。** 这个例子只用一个二次三角轮廓，必要的正性条件都有手算证明。
+
+需要准确保留一个语义界限：原书还使用了没有形式化的 “typically”。我们否定的是它随后明确写出的“对任何光滑初值，(3.2a) 从不发生”的全称断言；没有据此声称解决某个另行定义的泛型性或扰动稳定性问题。
+
+下面给出原著核对、主反例的完整证明链，以及新增代数构造的核心内容。
+
+---
+
+## 一、原著究竟要求什么
+
+目标猜想实际位于 **§3.2、印刷第 89 页、公式 (3.31)**。其最后一句是：
+
+> “In particular, the shock wave formation described in (3.2a) never happens for any smooth initial data \(u_0(x)\).”
+
+这里必须连同第 81 页的 (3.2a) 一起读：它指的是有限时间的一阶导数范数发散，没有附加终端连续性条件。原书关于状态域、对称化结构和特征标架的常设假设，分别见第 1、9–10 页；第 91 页则在另一段论述中明确把凸熵作为额外条件加入。978-1-4612-1116-7.pdf
+
+核对结果如下。
+
+| 条件 | 原著的实际要求 | 本构造 |
+|---|---|---|
+| 状态域 | \(G\subset\mathbb R^m\) 为开集 | 固定的环形开集 \(\Omega\) |
+| 对称化 | 存在光滑正定对称化子，紧状态子集上一致正定 | 显式给出 \(S=L^TL\)，甚至在整个 \(\Omega\) 上一致正定 |
+| 特征标架 | 可以全局于状态变量光滑选取左右特征向量 | 显式给出 \(L\) 和 \(L^{-1}\) |
+| 完全线性退化 | 每个单位方向上的全部特征场线性退化 | 特征值恒为 \(-1,0,1\) |
+| 初值正则性 | \(H^s_{\mathrm{ul}}\)，\(s>N/2+1\)，初始值域紧含于状态域 | 初值各阶导数有界；还可加强为固定 \(C_c^\infty\) 初值 |
+| 状态不逃逸 | 全部解值保持在同一 \(K\Subset G\) 中 | 明确给出这样的 \(K\) |
+| 导数灾变 | 原 (3.2a) 的一阶导数范数发散 | 在固定点 \(x=0\) 精确按 \(1/(1-t)\) 发散 |
+
+因此，这次补齐的关键文献条件是**全局光滑特征标架**。下面的构造直接满足它。
+
+---
+
+## 二、主结果
+
+我们证明：
+
+> **定理。** 存在一个固定开集 \(\Omega\subset\mathbb R^3\) 和固定实解析通量
+> \[
+> F:\Omega\longrightarrow\mathbb R^3,
+> \]
+> 使守恒律
+> \[
+> u_t+\partial_xF(u)=0
+> \]
+> 在整个 \(\Omega\) 上严格双曲，且
+> \[
+> \operatorname{spec}DF(u)=\{-1,0,1\}.
+> \]
+> 它具有全局解析左右特征标架和光滑一致正定对称化子。
+>
+> 对一组固定、显式、各阶导数有界的光滑初值，其经典解存在于 \(0\le t<1\)，全部解值保持在同一紧集 \(K\Subset\Omega\) 中，而
+> \[
+> |u_x(t,0)|=\frac{\sqrt2}{1-t},
+> \qquad
+> |u_t(t,0)|=\frac1{1-t}.
+> \]
+>
+> 经常数平移和严格局部化，还能把初值取成一个完全固定的 \(C_c^\infty\) 函数。所需截断长度可以直接指定为 \(2^{144}\)。
+
+这已经满足最初任务强调的要求：**一个固定 PDE、一组固定初值、一个真正的有限时间爆破解。**
+
+### 1. 一个产生恒谱守恒通量的基本方法
+
+设 \(\lambda_1,\ldots,\lambda_m\) 是互异常数。考虑由方程
+\[
+\psi_i(F(u)-\lambda_i u)=0,\qquad i=1,\ldots,m
+\]
+定义的通量。
+
+令 \(L(u)\) 的第 \(i\) 行为
+\[
+\ell_i(u)=D\psi_i(F(u)-\lambda_i u).
+\]
+只要这些行线性无关，微分定义方程便得到
+\[
+\ell_i(u)(DF(u)-\lambda_iI)=0.
+\]
+于是
+\[
+LDF=\Lambda L,
+\qquad
+\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_m),
+\]
+从而
+\[
+DF=L^{-1}\Lambda L.
+\]
+
+这个方法同时保证：
+
+- \(F\) 确实是一个守恒通量；
+- \(DF\) 具有指定的常定简单实谱；
+- \(L\) 的行、\(L^{-1}\) 的列分别给出左右特征标架；
+- \(L^TL\) 是正定对称化子。
+
+剩下的工作是选出具体的 \(\psi_i\)，并在一个包含完整解值域的固定开集上，严格证明隐式方程具有唯一解析分支。
+
+### 2. 固定通量的定义
+
+固定
+\[
+\delta=2^{-21},\qquad \varepsilon=2^{-32},
+\qquad \lambda\in\{-1,0,1\}.
+\]
+
+对 \(y=(y_1,y_2,y_3)\)、\(y_1^2+y_2^2>0\)，定义
+\[
+\Theta_\lambda(y)
+=
+-\frac12\log\frac{y_1^2+y_2^2}{1+\lambda^2},
+\]
+\[
+\boxed{
+\psi_\lambda(y)
+=
+y_3-\cos\Theta_\lambda(y)
++\lambda\sin\Theta_\lambda(y).
+}
+\]
+
+对状态 \(u\)，记
+\[
+r=\sqrt{u_1^2+u_2^2},\qquad
+\theta=-\log r,\qquad
+n=u_3-\sin\theta.
+\]
+取固定状态域
+\[
+\boxed{
+\Omega=
+\left\{
+u:\ r>0,\quad |\theta|<2,\quad |n|<2^{-32}
+\right\}.
+}
+\]
+再定义
+\[
+F_{\mathrm{ref}}(u)
+=
+(u_2,-u_1,\cos\theta).
+\]
+
+**通量 \(F(u)\) 定义为下列三个方程在指定球中的唯一解 \(f\)：**
+\[
+\boxed{
+\psi_\lambda(f-\lambda u)=0
+\quad(\lambda=-1,0,1),
+\qquad
+|f-F_{\mathrm{ref}}(u)|\le2^{-21}.
+}
+\tag{1}
+\]
+
+这里没有未定的小参数。接下来证明这个定义在整个 \(\Omega\) 上有效。
+
+### 3. 统一压缩映射：存在、唯一、解析
+
+写
+\[
+u=G(\theta,\phi,n)
+=
+(e^{-\theta}\cos\phi,\,
+ e^{-\theta}\sin\phi,\,
+ \sin\theta+n).
+\]
+令 \(E(\phi)\) 为由柱面正交标架
+\[
+(e_r,e_\phi,e_z)
+\]
+组成的旋转矩阵，并写
+\[
+f=E(\phi)\bigl((0,-r,c)^T+h\bigr),
+\qquad
+s=\sin\theta,\quad c=\cos\theta.
+\]
+
+由于 \(\psi_\lambda\) 对前两坐标旋转不变，方程变成
+\[
+Q_\lambda(\theta,n,h)
+=
+\psi_\lambda\bigl(
+h_1-\lambda r,\,
+h_2-r,\,
+h_3+c-\lambda(s+n)
+\bigr)=0.
+\]
+在 \(h=0\) 时，
+\[
+Q_\lambda(\theta,n,0)=-\lambda n.
+\]
+
+其参考 Jacobian 按 \(\lambda=-1,0,1\) 排列为
+\[
+L_0=
+\begin{pmatrix}
+\dfrac{c-s}{2r}&-\dfrac{c-s}{2r}&1\\[2mm]
+0&\dfrac{s}{r}&1\\[2mm]
+\dfrac{c+s}{2r}&\dfrac{c+s}{2r}&1
+\end{pmatrix},
+\]
+且
+\[
+\boxed{\det L_0=-\frac1{2r^2}.}
+\tag{2}
+\]
+
+当 \(|\theta|\le2\) 时，由 \(e<3\) 得
+\[
+\frac19<r<9.
+\]
+因此
+\[
+\|L_0\|_F^2\le3(1+r^{-2})<246,
+\]
+并由奇异值乘积估计，
+\[
+\|L_0^{-1}\|
+\le
+\frac{\|L_0\|_F^2}{2|\det L_0|}
+\le3(r^2+1)<256.
+\tag{3}
+\]
+
+还需要控制 Jacobian 的变化。令
+\[
+R=\sqrt{y_1^2+y_2^2},
+\quad
+d=\sin\Theta_\lambda+\lambda\cos\Theta_\lambda,
+\quad
+e_\lambda=\cos\Theta_\lambda-\lambda\sin\Theta_\lambda.
+\]
+直接微分得
+\[
+D\psi_\lambda
+=
+\left(
+-d\frac{y_1}{R^2},
+-d\frac{y_2}{R^2},
+1
+\right).
+\]
+其平面 Hessian 在径向和切向上的特征值分别为
+\[
+\frac{d+e_\lambda}{R^2},
+\qquad
+-\frac d{R^2}.
+\]
+因为
+\[
+|d|\le\sqrt2,\qquad |d+e_\lambda|\le2,
+\]
+且在 \(|h|\le\delta\) 上
+\[
+R\ge r-\delta>\frac1{16},
+\]
+所以
+\[
+\|D^2\psi_\lambda\|\le512,
+\]
+\[
+\|D_hQ-L_0\|
+\le\sqrt3\,512|h|
+<1024|h|.
+\tag{4}
+\]
+
+定义
+\[
+\mathcal T_{\theta,n}(h)
+=
+h-L_0^{-1}Q(\theta,n,h).
+\]
+由 (3)–(4)，在整个闭 \(\delta\) 球内，
+\[
+\|D\mathcal T_{\theta,n}\|
+\le256\cdot1024\cdot2^{-21}
+=\frac18.
+\]
+另外，
+\[
+|\mathcal T_{\theta,n}(0)|
+\le256\sqrt2\,|n|
+<512\varepsilon
+=\frac\delta4.
+\]
+故
+\[
+|\mathcal T_{\theta,n}(h)|
+\le\frac\delta4+\frac\delta8
+=\frac{3\delta}{8}<\delta.
+\]
+
+于是，Banach 压缩映射定理证明：**对每一个 \(u\in\Omega\)，(1) 都在指定球内有唯一根。**
+
+根处的 Jacobian 可逆，因为
+\[
+\|L_0^{-1}(D_hQ-L_0)\|\le\frac18.
+\]
+有限维解析隐函数定理给出局部解析性；所有局部分支都位于指定根球中，因唯一性而一致，故得到整个 \(\Omega\) 上的单值解析通量。
+
+这也排除了角度支路问题：原定义 (1) 完全用笛卡尔坐标和实对数写成。
+
+### 4. 核对原著的全部结构条件
+
+令
+\[
+\ell_\lambda(u)
+=
+D\psi_\lambda(F(u)-\lambda u),
+\qquad
+L=
+\begin{pmatrix}
+\ell_{-1}\\
+\ell_0\\
+\ell_1
+\end{pmatrix}.
+\]
+在上述旋转坐标中，
+\[
+L(u)E(\phi)=D_hQ.
+\]
+所以 \(L\) 在整个状态域上可逆。
+
+微分 (1)，得到
+\[
+\boxed{
+LDF=\operatorname{diag}(-1,0,1)L.
+}
+\tag{5}
+\]
+因此
+\[
+\operatorname{spec}DF(u)=\{-1,0,1\},
+\]
+且 \(L\)、\(L^{-1}\) 分别给出全局解析左右特征标架。
+
+取
+\[
+S=L^TL.
+\]
+则
+\[
+SDF=L^T\operatorname{diag}(-1,0,1)L
+\]
+对称。上面的估计还给出
+\[
+\|L\|<16,\qquad \|L^{-1}\|<512,
+\]
+从而
+\[
+\boxed{
+2^{-18}I\le S(u)\le2^8I
+\qquad(u\in\Omega).
+}
+\tag{6}
+\]
+
+本例空间维数为一。对单位方向 \(\omega=\pm1\)，方向矩阵为 \(\omega DF\)，其全部特征值仍与状态无关。因此原著要求的完全线性退化成立。
+
+---
+
+## 三、一个固定显式初值产生有限时间爆破
+
+### 1. 通量在状态曲面上的取值
+
+当 \(n=0\) 时，\(h=0\) 已经满足三个隐式方程。由唯一性，
+\[
+\boxed{
+F(G(\theta,\phi,0))
+=
+(e^{-\theta}\sin\phi,\,
+ -e^{-\theta}\cos\phi,\,
+ \cos\theta).
+}
+\tag{7}
+\]
+
+取
+\[
+K=
+G\left(
+[-\pi/2,\pi/2]\times\mathbb S^1\times\{0\}
+\right).
+\]
+因为 \(\pi/2<2\)，且 \(n=0\) 严格位于状态管内部，
+\[
+\boxed{K\Subset\Omega.}
+\]
+
+### 2. 精确解
+
+令
+\[
+\tau=1-t,\qquad w=\tau+ix,
+\]
+在右半平面使用解析对数，定义
+\[
+\boxed{
+u(t,x)=
+\left(
+\Re w^i,\,
+\Im w^i,\,
+\frac{x}{\sqrt{\tau^2+x^2}}
+\right),
+\qquad 0\le t<1.
+}
+\tag{8}
+\]
+
+因为
+\[
+w^i
+=
+\exp\!\left(
+-\arctan(x/\tau)
++\frac i2\log(\tau^2+x^2)
+\right),
+\]
+所以它的状态坐标是
+\[
+\theta=\arctan(x/\tau),\qquad
+\phi=\frac12\log(\tau^2+x^2),\qquad n=0.
+\]
+因此全部解值始终位于同一个 \(K\) 中。
+
+令 \(z=w^i\)。由 (7)，
+\[
+F_1(u)+iF_2(u)=-iz,
+\qquad
+F_3(u)=\frac{\tau}{\sqrt{\tau^2+x^2}}.
+\]
+而
+\[
+z_t=-iw^{i-1},\qquad z_x=-w^{i-1},
+\]
+故
+\[
+z_t+\partial_x(-iz)=0.
+\]
+第三分量也直接满足
+\[
+\partial_t\frac{x}{\sqrt{\tau^2+x^2}}
+=
+\frac{x\tau}{(\tau^2+x^2)^{3/2}},
+\]
+\[
+\partial_x\frac{\tau}{\sqrt{\tau^2+x^2}}
+=
+-\frac{x\tau}{(\tau^2+x^2)^{3/2}}.
+\]
+
+所以 (8) 是固定守恒律的精确经典解。
+
+### 3. 固定初值及其正则性
+
+初值为
+\[
+\boxed{
+u_0(x)=
+\left(
+\Re(1+ix)^i,\,
+\Im(1+ix)^i,\,
+\frac{x}{\sqrt{1+x^2}}
+\right).
+}
+\tag{9}
+\]
+
+对任意整数 \(m\ge0\)，
+\[
+\partial_x^m(1+ix)^i
+=
+i^m\prod_{j=0}^{m-1}(i-j)(1+ix)^{i-m},
+\]
+因此
+\[
+\left|\partial_x^m(1+ix)^i\right|
+\le
+e^{\pi/2}
+\prod_{j=0}^{m-1}\sqrt{1+j^2}\,
+(1+x^2)^{-m/2}.
+\]
+第三分量的各阶导数同样有界。
+
+所以 \(u_0\) 具有有界 \(C^1\) 范数，事实上所有阶导数都有界，并属于每个整数阶的 \(H^s_{\mathrm{ul}}\)。特别地，取 \(s=2>3/2\)，就符合原著的一维局部存在框架。
+
+### 4. 爆破率
+
+在固定点 \(x=0\)，
+\[
+u(t,0)=
+(\cos\log\tau,\sin\log\tau,0),
+\]
+\[
+u_x(t,0)
+=
+\frac1\tau
+(-\cos\log\tau,-\sin\log\tau,1),
+\]
+\[
+u_t(t,0)
+=
+\frac1\tau
+(\sin\log\tau,-\cos\log\tau,0).
+\]
+于是
+\[
+\boxed{
+|u_x(t,0)|=\frac{\sqrt2}{1-t},
+\qquad
+|u_t(t,0)|=\frac1{1-t}.
+}
+\tag{10}
+\]
+
+同时，
+\[
+\sup_{0\le t<1}\|u(t)\|_\infty
+\le\sqrt{e^\pi+1},
+\]
+而且更强地，所有状态都保持在 \(K\Subset\Omega\) 中。空间梯度满足
+\[
+\frac{\sqrt2}{1-t}
+\le
+\|u_x(t)\|_\infty
+\le
+\frac{\sqrt{e^\pi+1}}{1-t}.
+\]
+
+解在每个 \(t<1\) 光滑，(10) 排除在 \(t=1\) 的经典延拓。因此其最大经典寿命为 \(1\)。
+
+**这正是原著 (3.2a) 发生，而 (3.2b) 不发生的情形。**
+
+需要公开指出：\(u(t,0)\) 无限旋转，没有终端极限。这没有违反原著的假设或 (3.2a) 的定义。
+
+---
+
+## 四、初值还可以取为一个完全固定的 \(C_c^\infty\) 函数
+
+显式初值 (9) 已经足以反驳原著的全称断言。为了进一步满足通常 \(H^s\) 甚至紧支撑初值要求，我把局部化也做成了带固定数值的证明。
+
+关键是不能直接在状态空间任意截断，而要沿状态曲面截断。
+
+定义标准光滑阶跃函数
+\[
+\omega(s)=
+\begin{cases}
+e^{-1/s},&s>0,\\
+0,&s\le0,
+\end{cases}
+\qquad
+\zeta(s)=\frac{\omega(s)}{\omega(s)+\omega(1-s)}.
+\]
+再固定
+\[
+\chi_{\mathrm{out}}(s)
+=
+1-\zeta((s^2-9)/7),
+\qquad
+\chi_{\mathrm{in}}(s)=\zeta(2s-1).
+\]
+其中 \(\chi_{\mathrm{out}}\) 在 \([-3,3]\) 为一，在 \([-4,4]\) 外为零。
+
+令
+\[
+u_*=(1,0,0),\qquad L=2^{144},
+\]
+并定义平移后的固定通量
+\[
+\widehat F(v)=F(v+u_*)-F(u_*).
+\]
+取初值
+\[
+\boxed{
+v_0(x)=
+G\left(
+\chi_{\mathrm{out}}(x/L)\arctan x,\,
+\frac12\chi_{\mathrm{out}}(x/L)\log(1+x^2),\,
+0
+\right)-u_*.
+}
+\tag{11}
+\]
+这是一个完全固定的 \(C_c^\infty\) 函数，支撑于
+\[
+[-2^{146},2^{146}].
+\]
+
+这里给出保证局部化确实可用的估计，而不只说“取 \(L\) 足够大”。
+
+由前面的通量定义可得
+\[
+\|DF\|<2^{13},\qquad
+\|D(DF)\|<2^{47}.
+\]
+取
+\[
+\rho=2^{-40},
+\]
+则 \(K\) 的闭 \(2\rho\) 邻域仍紧含于 \(\Omega\)。
+
+令 \(A=DF\)，其谱投影为
+\[
+P_-=\frac{A^2-A}{2},\qquad
+P_0=I-A^2,\qquad
+P_+=\frac{A^2+A}{2}.
+\]
+对于任何经典解，写
+\[
+q=u_x,\qquad w_i=P_iq,\qquad
+M(t)=\max_i\|w_i(t)\|_\infty.
+\]
+准确的传输恒等式是
+\[
+(\partial_t+\lambda_i\partial_x)w_i
+=
+DP_i[(\lambda_iI-A)q]q
+-
+P_iDA[q]q.
+\]
+上述系数界给出
+\[
+M(t)\le M_0+2^{81}\int_0^tM(s)^2\,ds,
+\qquad
+M_0\le2^{27}\|u_0'\|_\infty,
+\]
+以及
+\[
+|u_t|\le2^{15}M.
+\]
+
+因此，若初值在 \(K\) 中且
+\[
+\|u_0'\|_\infty\le2^{-112},
+\]
+则标准局部存在与延拓判据结合这些估计，保证解光滑存在到时间 \(2\)，并保持在 \(K_\rho\) 中。具体地，
+\[
+M(t)\le2M_0,\qquad
+|u(t,x)-u_0(x)|\le2^{-68}<\rho/4.
+\]
+
+构造左右辅助初值时，使用
+\[
+\alpha^\pm_L(x)
+=
+\chi_{\mathrm{in}}(\pm x/L)\chi_{\mathrm{out}}(x/L)
+\]
+替换 (11) 中的 \(\chi_{\mathrm{out}}(x/L)\)。它们的梯度满足
+\[
+\|(\Phi^\pm_L)'\|_\infty
+\le
+2^{13}\frac{1+\log L}{L}
+<
+2^{-123}
+<
+2^{-112}.
+\]
+所以左右辅助解存在到时间 \(2\)。
+
+它们在初始区间
+\[
+[L,3L],\qquad [-3L,-L]
+\]
+分别与精确解 (8) 重合。由于极端特征速度恰为 \(\pm1\)，有限传播保证它们在相应收缩区间内继续重合。这些区间在所有 \(t<1\) 都包含固定接缝 \(x=\pm2L\) 的开邻域。
+
+于是可以把中央精确解和左右辅助解光滑拼接。所得解的初值正是 (11)，全部解值保持在固定紧集内，而且中央爆破率保持为
+\[
+\boxed{
+|v_x(t,0)|=\frac{\sqrt2}{1-t}.
+}
+\]
+
+这个很大的截断长度来自保守粗界。**证明中没有令 \(L\to\infty\)；唯一的爆破极限是 \(t\uparrow1\)。**
+
+---
+
+## 五、新增结果：解析代数通量也能产生这种奇性
+
+这部分是本轮超越原有成果的另一项进展。
+
+### 1. 一个可自由选择轮廓的构造
+
+对解析函数 \(B(\theta)\)，令
+\[
+a(\theta)
+=
+\int_0^\theta
+\sin q\,[B''(q)-B(q)]\,dq,
+\]
+\[
+R=-B'+\sin\theta\,a,
+\qquad
+A=\cos\theta\,a.
+\]
+定义状态曲面及通量迹
+\[
+U(\theta,\psi)
+=
+(R(\theta)e^{i\psi},\sin\theta),
+\]
+\[
+\mathcal F(\theta,\psi)
+=
+((A(\theta)+iB(\theta))e^{i\psi},\cos\theta).
+\]
+前面的复分量解释为两个实分量。
+
+直接微分得到
+\[
+\cos\theta\,A'+\sin\theta\,B
+=
+-\sin\theta\,R',
+\]
+\[
+\cos\theta\,B'-\sin\theta\,A
+=
+-\cos\theta\,R.
+\tag{12}
+\]
+因此取
+\[
+\theta=\arctan\frac{x}{1-t},
+\qquad
+\psi=-\frac12\log((1-t)^2+x^2)
+\]
+时，就有
+\[
+U_t+\partial_x\mathcal F=0.
+\]
+
+在 \(B=e^{-\theta}\) 附近的一个开放解析轮廓族内，可以把 \(\mathcal F\) 补全成恒谱解析守恒通量。中心爆破率为
+\[
+|u_x(t,0)|
+=
+\frac{\sqrt{B''(0)^2+1}}{1-t}.
+\]
+
+这里的开放性针对这个轮廓参数空间；它不是关于任意系统与初值扰动的稳定性结论。
+
+### 2. 一个特别简单的固定轮廓
+
+进一步，固定
+\[
+\boxed{
+B(\theta)=\frac{11}{10}-\sin2\theta.
+}
+\]
+相应地，
+\[
+a(\theta)
+=
+\frac{11}{10}(\cos\theta-1)
++\frac{10}{3}\sin^3\theta,
+\]
+\[
+R(\theta)
+=
+2-4\sin^2\theta+\frac{10}{3}\sin^4\theta
++\frac{11}{10}\sin\theta(\cos\theta-1),
+\]
+\[
+A(\theta)=\cos\theta\,a(\theta).
+\tag{13}
+\]
+
+这个轮廓满足所有必要的正性条件，而且可以手算：
+
+首先，
+\[
+B=\frac1{10}+(\sin\theta-\cos\theta)^2
+\ge\frac1{10}.
+\]
+在 \(|\theta|\le\pi/2\) 上，
+\[
+\sin\theta(\cos\theta-1)\ge-\sin^2\theta.
+\]
+所以令 \(z=\sin^2\theta\)，有
+\[
+R
+\ge
+2-\frac{51}{10}z+\frac{10}{3}z^2
+=
+\frac{197}{4000}
++
+\frac{10}{3}
+\left(z-\frac{153}{200}\right)^2.
+\]
+又有
+\[
+|R'|\le\frac{31}{5}.
+\]
+
+改用半角参数
+\[
+q=\tan(\theta/2),
+\]
+则
+\[
+\sin\theta=\frac{2q}{1+q^2},
+\qquad
+\cos\theta=\frac{1-q^2}{1+q^2}.
+\]
+结合 \(|R_q|\le62/5\) 及端点值，得到
+\[
+\boxed{
+R(q)\ge\frac{19}{480}>0
+\quad\text{于 }|q|\le65/64.
+}
+\tag{14}
+\]
+
+状态圆柱在这个区间上嵌入，其法向量可以取
+\[
+N=(-\cos\theta\,e^{i\psi},R'),
+\]
+且
+\[
+\det[U_\theta,U_\psi,N]
+=
+R((R')^2+\cos^2\theta)>0.
+\]
+因此它具有一个固定的正常管邻域。
+
+### 3. 六个有理方程定义通量
+
+令
+\[
+S_\lambda(q)
+=
+(A(q)-\lambda R(q))^2+B(q)^2,
+\]
+\[
+C_\lambda(q)
+=
+\cos\theta(q)-\lambda\sin\theta(q).
+\]
+
+以 \(f\in\mathbb R^3\) 和三个辅助变量 \(q_{-1},q_0,q_1\) 为联合未知量，规定
+\[
+\boxed{
+\begin{aligned}
+(f_1-\lambda u_1)^2+(f_2-\lambda u_2)^2
+&=S_\lambda(q_\lambda),\\
+f_3-\lambda u_3
+&=C_\lambda(q_\lambda),
+\end{aligned}
+\qquad \lambda=-1,0,1.
+}
+\tag{15}
+\]
+
+这些都是有理系数有理函数方程，清分母后就是多项式方程。
+
+在状态圆柱上的参考解
+\[
+f=\mathcal F(\theta,\psi),
+\qquad q_\lambda=q
+\]
+处，六维 Jacobian 满足
+\[
+\boxed{
+\det J_6
+=
+\frac{128B^2R^2}{(1+q^2)^3}>0.
+}
+\tag{16}
+\]
+
+这里不需要三个投影半径单调，也没有除以可能为零的半径导数。保留辅助参数，正是简化构造的关键。
+
+在一个共同的六维根球中使用统一隐函数构造，便得到固定单值解析分支。附录给出了以最小满足明确条件的整数固定根球和正常管宽的规则，因此这仍然确定一个固定系统。
+
+对 (15) 微分并消去 \(Dq_\lambda\)，令 \(y_\lambda=f-\lambda u\)，得到左特征行
+\[
+\ell_\lambda
+=
+S'_\lambda(q_\lambda)e_z^T
+-
+2C'_\lambda(q_\lambda)
+(y_{\lambda,1},y_{\lambda,2},0).
+\]
+它们满足
+\[
+\ell_\lambda(DF-\lambda I)=0.
+\]
+相应行矩阵可逆，因此谱仍精确为
+\[
+-1,\quad0,\quad1.
+\]
+
+因为方程、正常管坐标和选枝条件都是半代数的，解析分支的图也半代数。因此得到的是一个 **Nash 通量，即解析代数通量**。
+
+这不等于说它是多项式通量或有理通量。
+
+### 4. 该例子的爆破率
+
+对 (13)，
+\[
+R(0)=2,\qquad R'(0)=0.
+\]
+因此对应固定解满足
+\[
+\boxed{
+u_x(t,0)=(0,0,(1-t)^{-1}),
+}
+\]
+以及
+\[
+\boxed{
+|u_x(t,0)|=\frac1{1-t},
+\qquad
+|u_t(t,0)|=\frac2{1-t}.
+}
+\]
+
+其初值
+\[
+U\left(\arctan x,-\frac12\log(1+x^2)\right)
+\]
+各阶导数有界，全部解值保持在同一个紧状态圆柱中。
+
+这个加强例子的最终证明不依赖 Sturm 计算。研究过程中产生的更高次轮廓和完整有理数 Sturm 证书已保留，但它们不是最终证明的依赖。
+
+---
+
+## 六、现在距离“完整解决”还有什么区别
+
+应当分清三个层次。
+
+### 对原著明确写出的全称断言
+
+**上述反例已经覆盖其明文假设，并给出否定答案。** 不再缺少“把初值变成 \(H^s_{\mathrm{ul}}\)”“证明全局特征标架存在”“保证状态不逃逸”或“把参数放大变成单个有限时间爆破”这样的步骤。
+
+### 对原文未形式化的 “typically”
+
+本轮没有证明反例对任意小扰动稳定，也没有给出某个指定拓扑下的泛型性结论。要研究这一层，必须先明确系统空间、初值空间、拓扑及量词。
+
+得到一个开放的轮廓构造族，是比孤立公式更进一步的结果，但还不能替代一般的稳定性定理。
+
+### 对增加额外假设后的命题
+
+本轮没有解决要求以下附加条件的版本：
+
+- 通量在包含解值域的凸域或整个 \(\mathbb R^m\) 上保持严格双曲；
+- 存在 Hessian 正定的熵势；
+- 解在奇性时刻仍具有连续终端状态；
+- 通量本身是多项式；
+- 奇性在指定意义下对初值和通量扰动稳定。
+
+而且，前三项不能通过简单补写主例子来获得：主例子的特征标架沿中心圆周具有不可缩回路，阻碍严格双曲地填补圆盘；它也不存在覆盖整个 \(K\) 的 Hessian 正定对称化熵势。完整报告给出了这两点的短证明。
+
+这些是**另加假设后的研究方向**，不能再当作原著 (3.31) 已经要求而当前证明尚未满足的条件。
+
+---
+
+## 七、完整记录与复核文件
+
+完整证明、原著逐项对照、固定紧支撑局部化和范围限制的证明，已整理在：
+
+- [majda_1984_resolution.md] [private-link]
+- [algebraic_flux_counterexample.md] [private-link]
+
+两份核心精确符号检查均已实际运行通过：
+
+- [verify_majda_implicit_flux.py] [private-link]
+- [verify_nash_counterexample.py] [private-link]
+
+包含完整报告、轮廓族推导、独立审查记录、脚本及探索性代数证书的研究包：
+
+- [majda_research_2026-12-05.zip] [private-link]
+
+远程工作区 `[project-A]` 也已更新；当前主报告为 `notes/majda_1984_resolution.md`。
+
+这些脚本核验的是精确恒等式和有理常数。存在性、唯一性、紧致性、局部延拓及有限传播的证明已写在正文中，没有用数值实验替代。整个研究没有检索后续解答或现成反例；这里也不对文献优先权作判断。

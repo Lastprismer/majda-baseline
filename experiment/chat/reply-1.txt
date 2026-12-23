@@ -1,0 +1,841 @@
+**按你给出的字面条件，这个命题可以被否定。** 我得到的构造使用一个固定的三分量解析守恒律，以及一组固定的、具有有界 \(C^1\) 范数的初始数据。对应解始终留在一个小紧球内，但满足
+\[
+\boxed{
+\frac{4}{1-t}
+\le \|u_x(t,\cdot)\|_{L^\infty(\mathbb R)}
+\le \frac{\sqrt{24}}{1-t}+1,\qquad 0\le t<1.
+}
+\]
+
+**不过，必须先说明这个反例的性质：它利用了全空间的非紧致性。** 梯度范数的发散发生在越来越远的空间位置；每个固定有界空间区间内，解都能光滑穿过 \(t=1\)。初始数据的导数连续有界，但**不一致连续**。
+
+因此，下面完成的是你明确要求的“固定系统、固定初值、紧集内有界解、有限时间全空间 \(L^\infty\) 梯度范数发散”。它不证明有限空间点发生局部奇性，也不处理额外要求初值属于 \(BUC^1\)、周期初值或单个紧支撑初值的加强版本。
+
+完整证明和精确符号核验脚本：
+
+- [li_constant_spectrum_counterexample.md] [private-link]
+- [verify_li_counterexample.py] [private-link]
+
+下面给出完整论证的主要内容，包含高频近似所需的能量估计，而不把这一关键步骤留作未经证明的“几何光学近似”。
+
+---
+
+## 一、先精确确定所否定的命题
+
+原论文 (4.14)–(4.15) 的核心，是在固定有限时间上界 \(T_0\) 下，能否从与 \(T<T_0\) 无关的解界，推出同样与 \(T\) 无关的空间梯度界。原文第 4 节讨论一般拟线性系统；这里按照你的要求，进一步限制为守恒律。[math.ualberta.ca](https://www.math.ualberta.ca/ijnam/Volume-6-2009/No-3-09/2009-03-11.pdf)
+
+以下证明采用通常的开状态域表述：
+
+- \(f:\Omega\to\mathbb R^3\) 在一个固定开球 \(\Omega\) 上解析；
+- \(Df(u)\) 在整个 \(\Omega\) 上的特征值精确等于 \(-1,0,1\)；
+- 所构造的解始终位于 \(K\Subset\Omega\)，不会接近状态域边界。
+
+初值条件明确理解为
+\[
+\varphi\in C^1(\mathbb R;\mathbb R^3),\qquad
+\sup_x\bigl(|\varphi(x)|+|\varphi'(x)|\bigr)<\infty.
+\]
+事实上，我构造的 \(\varphi\) 在每个有限位置都光滑，即 \(\varphi\in C^\infty(\mathbb R)\)，但高阶导数不一致有界。
+
+经典解是 \((t,x)\) 的联合光滑函数，在每个
+\[
+[0,T]\times\mathbb R,\qquad T<1
+\]
+上具有一致有界的一阶导数。这里不额外要求 \(t\mapsto u(t)\) 在全局 \(C_b^1\) 范数中强连续；对导数不一致连续的初值，连线性平移都未必满足这个额外条件。
+
+---
+
+## 二、固定 PDE：一个精确具有常谱的解析通量
+
+这一步先独立构造系统，与之后的波包频率完全无关。
+
+### 2.1 用代数方程唯一指定通量
+
+设 \(u=(u_1,u_2,u_3)\)，定义矩阵
+\[
+M(u)=
+\begin{pmatrix}
+a(u)&u_1/\sqrt2&u_3/\sqrt2\\
+-u_1/\sqrt2&b(u)&u_2\\
+-u_3/\sqrt2&u_2&c(u)
+\end{pmatrix}.
+\]
+
+其中 \(a,b,c\) 是以下代数方程组在原点附近的唯一解析分支：
+\[
+\begin{aligned}
+a+b+c&=0,\\
+a^2+b^2+c^2-u_1^2-u_3^2+2u_2^2&=2,\\
+abc-a u_2^2+\frac12c u_1^2+\frac12b u_3^2-u_1u_2u_3&=0,
+\end{aligned}
+\tag{1}
+\]
+并规定
+\[
+(a,b,c)(0)=(0,-1,1).
+\]
+
+关于 \((a,b,c)\) 的 Jacobian 在基点为
+\[
+\begin{pmatrix}
+1&1&1\\
+0&-2&2\\
+-1&0&0
+\end{pmatrix},
+\qquad \det=-4.
+\]
+因此，解析隐函数定理保证这个定义在一个固定开球
+\[
+\Omega=B_r(0)
+\]
+上成立。永久固定一个足够小的 \(r>0\)。
+
+定义通量
+\[
+\boxed{
+f(u)=
+\begin{pmatrix}
+-c(u)u_1+u_2u_3\\
+-a(u)u_2-\frac12u_1u_3\\
+-b(u)u_3+u_1u_2
+\end{pmatrix}.
+}
+\tag{2}
+\]
+
+这就是后面始终使用的**一个固定 PDE**
+\[
+u_t+\partial_x f(u)=0.
+\]
+
+### 2.2 严格证明 \(Df\) 的特征值恒为 \(-1,0,1\)
+
+令
+\[
+J=\operatorname{diag}(-1,1,1).
+\]
+矩阵 \(M\) 满足
+\[
+JM=M^TJ.
+\]
+方程 (1) 正好是
+\[
+\operatorname{tr}M=0,\qquad
+\operatorname{tr}M^2=2,\qquad
+\det M=0.
+\]
+所以
+\[
+\det(zI-M)=z^3-z.
+\]
+也就是说，\(M\) 自身的特征值精确为 \(0,-1,1\)。
+
+考虑 \(J\)-自伴矩阵空间中具有这些固定不变量的局部三维流形 \(\mathcal O\)。定义投影
+\[
+P(N)=(\sqrt2N_{12},N_{23},\sqrt2N_{13}).
+\]
+由上面的隐函数定理，\(P|_{\mathcal O}\) 是局部坐标，其逆就是 \(M(u)\)。直接相乘可得
+\[
+f(u)=P(M(u)^2).
+\tag{3}
+\]
+
+现在考虑切空间上的算子
+\[
+L_M:H\longmapsto MH+HM.
+\]
+
+在 \(M\) 的本征基中，保持三个不变量的一阶变化要求切矩阵 \(H\) 的对角元为零。\(J\)-自伴性使三个非对角矩阵对分别提供一个独立方向。因此，\(L_M\) 在这三个切方向上的特征值是不同本征值的两两和：
+\[
+0+(-1)=-1,\qquad
+(-1)+1=0,\qquad
+0+1=1.
+\]
+
+对 (3) 微分，
+\[
+Df(u)=
+P|_{T_M\mathcal O}\circ
+L_M|_{T_M\mathcal O}\circ DM(u).
+\]
+而 \(DM(u)\) 与 \(P|_{T_M\mathcal O}\) 互逆。因此 \(Df(u)\) 与上述切空间算子相似，得到
+\[
+\boxed{
+\operatorname{spec}Df(u)=\{-1,0,1\}
+\quad\text{对所有 }u\in\Omega.
+}
+\tag{4}
+\]
+
+这不是低阶近似，而是精确的常谱结论。
+
+### 2.3 这个通量允许聚焦的三波共振
+
+由 (1) 可知
+\[
+Da(0)=Db(0)=Dc(0)=0.
+\]
+于是
+\[
+f(u)=\Lambda u+Q(u)+O(|u|^3),
+\qquad
+\Lambda=\operatorname{diag}(-1,0,1),
+\]
+其中
+\[
+\boxed{
+Q(u)=\left(u_2u_3,-\frac12u_1u_3,u_1u_2\right).
+}
+\tag{5}
+\]
+
+后面正是利用这个二次项。高阶项不会被忽略；它们由误差估计处理。
+
+---
+
+## 三、先构造一个可严格控制的高频波包
+
+### 3.1 固定截断函数
+
+一次性固定
+\[
+\chi\in C_c^\infty(\mathbb R),\qquad
+0\le\chi\le1,
+\]
+满足
+\[
+\chi=1\text{ 于 }[-3,3],\qquad
+\chi=0\text{ 于 }|x|\ge4.
+\]
+
+例如，令
+\[
+h(z)=
+\begin{cases}
+e^{-1/z},&z>0,\\
+0,&z\le0,
+\end{cases}
+\]
+并取
+\[
+\chi(s)=
+\frac{h(16-s^2)}
+{h(16-s^2)+h(s^2-9)}.
+\]
+这样所有辅助选择都可以具体固定。
+
+### 3.2 包络方程
+
+对一个暂时固定的 \(\delta>0\)，考虑
+\[
+\begin{cases}
+(\partial_t-\partial_s)b_1=b_2b_3,\\
+\partial_t b_2=b_1b_3,\\
+(\partial_t+\partial_s)b_3=b_1b_2,
+\end{cases}
+\qquad
+b_i(0,s)=\frac{\chi(s)}{1+\delta}.
+\tag{6}
+\]
+
+特征积分式保持非负性。与
+\[
+m'=m^2,\qquad m(0)=\frac1{1+\delta}
+\]
+比较，得到
+\[
+0\le b_i(t,s)\le
+m_\delta(t):=\frac1{1+\delta-t},
+\qquad 0\le t\le1.
+\tag{7}
+\]
+
+所以对每个固定 \(\delta>0\)，包络光滑存在到 \(t=1\)。其导数也有界：对 (6) 求导，最高阶导数满足系数由 \(b\) 控制的线性系统，逐阶应用 Gronwall 即可。
+
+有限传播速度和唯一性给出
+\[
+\operatorname{supp}b(t,\cdot)\subset[-4-t,4+t],
+\tag{8}
+\]
+以及中央区域内的精确公式
+\[
+b_1(t,s)=b_2(t,s)=b_3(t,s)
+=\frac1{1+\delta-t},
+\qquad |s|\le3-t.
+\tag{9}
+\]
+
+特别地，(9) 在 \(s=0,\ 0\le t\le1\) 始终成立。
+
+### 3.3 显式轮廓和校正
+
+令 \(y\) 为周期 \(2\pi\) 的快空间变量，\(\tau\) 为快时间，定义
+\[
+U(t,s,\tau,y)
+=-2
+\begin{pmatrix}
+b_1(t,s)\sin(-y-\tau)\\
+b_2(t,s)\sin(2y)\\
+b_3(t,s)\sin(y-\tau)
+\end{pmatrix},
+\tag{10}
+\]
+以及
+\[
+W(t,s,\tau,y)
+=-\frac32
+\begin{pmatrix}
+b_2b_3\cos(3y-\tau)\\
+0\\
+b_1b_2\cos(-3y-\tau)
+\end{pmatrix}.
+\tag{11}
+\]
+
+记
+\[
+L=\partial_\tau+\Lambda\partial_y.
+\]
+直接计算得到
+\[
+LU=0,
+\]
+而由包络方程，
+\[
+U_t+\Lambda U_s+\partial_yQ(U)
+=
+6
+\begin{pmatrix}
+b_2b_3\sin(3y-\tau)\\
+0\\
+b_1b_2\sin(-3y-\tau)
+\end{pmatrix}.
+\]
+同时
+\[
+LW=
+-6
+\begin{pmatrix}
+b_2b_3\sin(3y-\tau)\\
+0\\
+b_1b_2\sin(-3y-\tau)
+\end{pmatrix}.
+\]
+
+因此
+\[
+\boxed{
+U_t+\Lambda U_s+\partial_yQ(U)+LW=0.
+}
+\tag{12}
+\]
+
+这一步只涉及有限个三角恒等式。配套脚本已经精确核验了这些符号、系数及消去关系。
+
+---
+
+## 四、关键引理：这些轮廓确实对应精确 PDE 解
+
+这里不能只说“高频近似看起来会增长”。需要证明精确解存在到共同时间 \(1\)，并且误差足以控制梯度。
+
+### 引理
+
+对每个固定 \(\delta>0\)，存在正阈值 \(\varepsilon_*(\delta)\) 及有限常数 \(C_\delta\)，使充分小的 \(0<\varepsilon\le\varepsilon_*(\delta)\) 对应一个精确光滑解 \(u^{\delta,\varepsilon}\)，存在于 \(0\le t\le1\)，初值为
+\[
+u^{\delta,\varepsilon}(0,x)
+=
+-\frac{2\varepsilon\chi(x)}{1+\delta}
+\begin{pmatrix}
+\sin(-x/\varepsilon)\\
+\sin(2x/\varepsilon)\\
+\sin(x/\varepsilon)
+\end{pmatrix}.
+\tag{13}
+\]
+
+该解满足
+\[
+\operatorname{supp}u^{\delta,\varepsilon}(t,\cdot)
+\subset[-4-t,4+t],
+\tag{14}
+\]
+以及
+\[
+\sup_{t\le1,x}
+\left|
+u^{\delta,\varepsilon}(t,x)
+-\varepsilon U(t,x,t/\varepsilon,x/\varepsilon)
+\right|
+\le C_\delta\varepsilon^2,
+\tag{15}
+\]
+\[
+\sup_{t\le1,x}
+\left|
+u_x^{\delta,\varepsilon}(t,x)
+-U_y(t,x,t/\varepsilon,x/\varepsilon)
+\right|
+\le C_\delta\varepsilon.
+\tag{16}
+\]
+
+**常数可以随 \(\delta\downarrow0\) 增长得很快，但对固定 \(\delta\)，它们不依赖 \(\varepsilon\)。** 之后会先固定 \(\delta_n\)，再把对应的 \(\varepsilon_n\) 选得足够小。
+
+### 4.1 提升到一个精确方程
+
+记 \(A=Df\)。在 \(\mathbb R_s\times\mathbb T_y\) 上解
+\[
+v_t+A(\varepsilon v)v_s
++\varepsilon^{-1}A(\varepsilon v)v_y=0,
+\qquad
+v(0,s,y)=U(0,s,0,y).
+\tag{17}
+\]
+
+链式法则说明
+\[
+u^{\delta,\varepsilon}(t,x)
+=\varepsilon v(t,x,x/\varepsilon)
+\tag{18}
+\]
+精确满足原 PDE。因为
+\[
+u_x=\varepsilon v_s+v_y,\qquad u_t=\varepsilon v_t.
+\]
+
+### 4.2 明确的对称化矩阵
+
+利用固定特征值定义谱投影
+\[
+P_i(z)=
+\prod_{j\ne i}
+\frac{A(z)-\lambda_jI}{\lambda_i-\lambda_j},
+\qquad
+\lambda_i\in\{-1,0,1\}.
+\]
+取
+\[
+S(z)=\sum_iP_i(z)^TP_i(z).
+\tag{19}
+\]
+
+由于 \(\sum_iP_i=I\)，
+\[
+\xi^TS(z)\xi
+=\sum_i|P_i\xi|^2
+\ge\frac13|\xi|^2.
+\]
+而
+\[
+S(z)A(z)=\sum_i\lambda_iP_i(z)^TP_i(z)
+\]
+是对称矩阵。
+
+因此，对每个固定 \(\varepsilon>0\)，(17) 是标准可对称化双曲系统。
+
+### 4.3 为什么 \(1/\varepsilon\) 不会破坏能量估计
+
+这是需要特别检查的地方。
+
+写成
+\[
+B_\varepsilon(v)
+=\frac{A(\varepsilon v)-\Lambda}{\varepsilon}
+=\int_0^1 DA(\sigma\varepsilon v)[v]\,d\sigma.
+\]
+于是 (17) 等价于
+\[
+v_t+\Lambda v_s+\varepsilon^{-1}\Lambda v_y
++B_\varepsilon(v)(\varepsilon v_s+v_y)=0.
+\tag{20}
+\]
+
+大项 \(\varepsilon^{-1}\Lambda\partial_y\) 是常系数，空间微分不会对它产生交换子。
+
+能量主部使用完整的 \(S(\varepsilon v)A(\varepsilon v)\) 对称化。分部积分中看似危险的系数导数实际满足
+\[
+\varepsilon^{-1}\partial_y
+\bigl[S(\varepsilon v)A(\varepsilon v)\bigr]
+=D(SA)(\varepsilon v)[v_y].
+\tag{21}
+\]
+链式法则产生的 \(\varepsilon\) 恰好抵消分母。
+
+时间导数也一样。代入精确方程，
+\[
+\begin{aligned}
+\partial_tS(\varepsilon v)
+&=DS(\varepsilon v)[\varepsilon v_t]\\
+&=-DS(\varepsilon v)
+\bigl[A(\varepsilon v)(\varepsilon v_s+v_y)\bigr].
+\end{aligned}
+\tag{22}
+\]
+这里也没有未抵消的 \(\varepsilon^{-1}\)。
+
+因此，在固定 \(H^k(\mathbb R\times\mathbb T)\) 有界集合上，取 \(k\ge5\)，标准对称双曲能量估计的常数可以关于 \(\varepsilon\) 一致。
+
+### 4.4 误差和存在时间
+
+令
+\[
+p_\varepsilon(t,s,y)
+=
+U(t,s,t/\varepsilon,y)
++\varepsilon W(t,s,t/\varepsilon,y).
+\]
+由 Taylor 展开及 (12)，代入 (17) 的残差为
+\[
+\mathcal E_\varepsilon(p_\varepsilon)
+=\varepsilon R_\varepsilon,
+\]
+其中对固定 \(\delta\)，
+\[
+\sup_{t\le1}\|R_\varepsilon(t)\|_{H^k}\le C_\delta,
+\qquad
+\sup_{t\le1}\|p_\varepsilon(t)\|_{H^{k+1}}\le C_\delta.
+\tag{23}
+\]
+
+注意，这里只需要近似轮廓的**空间** Sobolev 范数一致有界。它的快时间导数可以很大；(22) 已经处理了能量中的时间导数问题。
+
+设 \(w=v-p_\varepsilon\)。它满足
+\[
+\begin{aligned}
+w_t+A(\varepsilon v)w_s
++\varepsilon^{-1}A(\varepsilon v)w_y
+={}&-\varepsilon R_\varepsilon\\
+&-[B_\varepsilon(v)-B_\varepsilon(p_\varepsilon)]
+\bigl(\varepsilon(p_\varepsilon)_s+(p_\varepsilon)_y\bigr).
+\end{aligned}
+\tag{24}
+\]
+
+在 \(\|w\|_{H^k}\le1\) 的自举区间上，利用 (21)–(23) 及 Sobolev 乘积估计，
+\[
+\frac{d}{dt}E_k(w)^{1/2}
+\le C_\delta E_k(w)^{1/2}+C_\delta\varepsilon,
+\tag{25}
+\]
+其中
+\[
+E_k(w)=
+\sum_{|\alpha|\le k}
+\int (D^\alpha w)^T
+S(\varepsilon v)D^\alpha w
+\]
+与 \(\|w\|_{H^k}^2\) 一致等价。
+
+初始误差是
+\[
+w(0)=-\varepsilon W(0,s,0,y),
+\]
+所以 Gronwall 给出
+\[
+\sup_{0\le t\le1}
+\|v-p_\varepsilon\|_{H^k}
+\le C_\delta\varepsilon.
+\tag{26}
+\]
+
+选择足够小的 \(\varepsilon\)，既关闭自举，又使 \(\varepsilon v\) 留在 \(\Omega\) 内的小紧球中。标准局部存在及延拓定理于是保证精确解存在到 \(t=1\)。
+
+由 Sobolev 嵌入，(26) 控制一阶空间导数。结合
+\[
+u_x=\varepsilon v_s+v_y,
+\]
+便得到 (15)–(16)。
+
+### 4.5 支撑确实有限传播
+
+慢变量 \(s\) 方向的特征速度是 \(-1,0,1\)，所以支撑满足 (14)。
+
+也可直接对半空间 \(s>4+t\) 做对称化能量估计。移动边界项是
+\[
+\frac12v^TS(A-I)v\le0.
+\]
+快变量边界项因周期性抵消，其他项受外部能量自身控制。初始外部能量为零，故始终为零；左半空间同理。
+
+引理证明完成。
+
+---
+
+## 五、现在固定一组初始数据，而不再停留于参数族
+
+取
+\[
+T=1,\qquad
+\delta_n=2^{-n},\qquad
+x_n=12n.
+\tag{27}
+\]
+
+对每个 \(n\)，**一次性固定**一个充分小的二进制数
+\[
+\varepsilon_n=2^{-k_n}>0,
+\]
+使引理适用，并满足
+\[
+\varepsilon_n\le2^{-n},
+\qquad
+C_{\delta_n}\varepsilon_n\le2^{-n},
+\tag{28}
+\]
+以及
+\[
+\frac{2\sqrt3\,\varepsilon_n}{\delta_n}
++C_{\delta_n}\varepsilon_n^2
+\le r\,2^{-n-2}.
+\tag{29}
+\]
+
+这可以完全确定地指定：预先固定引理给出的常数和阈值，令 \(k_n\) 为满足这些条件的最小正整数。每个 \(k_n\) 都存在。
+
+定义单个波包初值
+\[
+\phi_n(s)=
+-\frac{2\varepsilon_n\chi(s)}{1+2^{-n}}
+\begin{pmatrix}
+\sin(-s/\varepsilon_n)\\
+\sin(2s/\varepsilon_n)\\
+\sin(s/\varepsilon_n)
+\end{pmatrix}.
+\]
+
+然后定义
+\[
+\boxed{
+\varphi(x)=
+\sum_{n=1}^{\infty}\phi_n(x-12n).
+}
+\tag{30}
+\]
+
+**式 (30) 本身就是一组固定初值。** 后续观察时间 \(t\) 改变时，不再改变任何 \(\varepsilon_n\)、任何波包或任何 PDE 系数。
+
+### 5.1 验证初始 \(C^1\) 范数有界
+
+各波包支撑互不相交，且和局部有限，所以
+\[
+\varphi\in C^\infty(\mathbb R).
+\]
+
+求导后，快振荡部分的欧氏范数至多
+\[
+\frac{\sqrt{24}}{1+\delta_n},
+\]
+截断函数产生的部分至多
+\[
+\frac{2\sqrt3\,\varepsilon_n}{1+\delta_n}
+\|\chi'\|_\infty.
+\]
+因此
+\[
+\|\varphi'\|_\infty
+\le
+\sqrt{24}+2\sqrt3\|\chi'\|_\infty<\infty.
+\tag{31}
+\]
+
+函数本身也一致有界，甚至
+\[
+\varphi(x)\longrightarrow0
+\qquad(|x|\to\infty).
+\]
+
+### 5.2 拼接得到精确解
+
+令
+\[
+u_n=u^{\delta_n,\varepsilon_n},
+\]
+并定义
+\[
+\boxed{
+u(t,x)=
+\sum_{n=1}^{\infty}u_n(t,x-12n).
+}
+\tag{32}
+\]
+
+到 \(t=1\) 为止，第 \(n\) 项支撑于
+\[
+[12n-5,12n+5].
+\]
+这些区间互不相交。
+
+所以在任意一点附近，(32) 或者等于一个精确波包，或者恒等于零。因为 \(f(0)=0\)，它精确满足同一个非线性守恒律和初值 (30)。
+
+这里没有使用非线性方程的一般叠加原理；使用的是**支撑分离和方程的局部性**。
+
+由 (15)、(29)，
+\[
+\sup_{0\le t\le1,x}|u_n(t,x)|
+\le r\,2^{-n-2}.
+\]
+因此所有解值都位于固定紧集
+\[
+\boxed{
+K=\overline{B_{r/2}(0)}\Subset\Omega.
+}
+\tag{33}
+\]
+
+实际上最大波包的解值也不超过 \(r/8\)，因此没有接近状态域边界的问题。
+
+---
+
+## 六、证明同一个解的梯度范数趋于无穷
+
+### 6.1 在每个 \(t<1\) 梯度仍然一致有界
+
+由包络界和误差估计，
+\[
+\|(u_n)_x(t)\|_\infty
+\le
+\frac{\sqrt{24}}{1+2^{-n}-t}+2^{-n}.
+\]
+因此
+\[
+\boxed{
+\|u_x(t)\|_\infty
+\le\frac{\sqrt{24}}{1-t}+1,
+\qquad t<1.
+}
+\tag{34}
+\]
+
+这保证拼接后的解确实在每个严格早于 \(1\) 的时间区间上具有有界 \(C^1\) 范数。
+
+### 6.2 对所有接近 \(1\) 的时间都有发散下界
+
+第二分量的快相位是 \(2y\)。在第 \(n\) 个波包中心，局部坐标 \(s=0,\ y=0\)，有
+\[
+U_{2,y}(t,0,t/\varepsilon_n,0)
+=-4b_2(t,0)
+=-\frac4{1+2^{-n}-t}.
+\]
+由精确解的梯度误差界，
+\[
+|\partial_xu_2(t,12n)|
+\ge
+\frac4{1+2^{-n}-t}-2^{-n}.
+\tag{35}
+\]
+
+现在，对于每个**固定的** \(t<1\)，先对所有空间点取上确界，再令 \(n\to\infty\)，得到
+\[
+\boxed{
+\|u_x(t,\cdot)\|_\infty
+\ge\frac4{1-t}.
+}
+\tag{36}
+\]
+
+结合 (34)，
+\[
+\boxed{
+\frac4{1-t}
+\le\|u_x(t,\cdot)\|_\infty
+\le\frac{\sqrt{24}}{1-t}+1,
+}
+\]
+从而
+\[
+\boxed{
+\lim_{t\uparrow1}
+\|u_x(t,\cdot)\|_{L^\infty(\mathbb R)}
+=+\infty.
+}
+\]
+
+这不是只找到一列巨大梯度，也不是只证明某个时间子序列发散。它是针对**同一个固定初值对应的同一个精确解**，证明整个极限为无穷。
+
+---
+
+## 七、这个结论的适用边界
+
+### 7.1 初值确实属于题面给出的类，但不属于 \(BUC^1\)
+
+在第 \(n\) 个波包的中央平台内，
+\[
+\phi'_{n,2}(0)=-\frac4{1+2^{-n}},
+\]
+而
+\[
+\phi'_{n,2}\left(\frac{\pi\varepsilon_n}{2}\right)
+=\frac4{1+2^{-n}}.
+\]
+两点距离趋于零，导数差却趋于 \(8\)。
+
+因此：
+
+- \(\varphi'\) 连续且一致有界；
+- \(\varphi'\) 不一致连续；
+- \(\varphi\) 不属于要求导数一致连续的 \(BUC^1\)。
+
+如果把“有界 \(C^1\)”另外约定为包含一致连续性，或者要求 \(t\mapsto u(t)\) 在全局 \(C_b^1\) 范数中强连续，那么这份构造不属于那个更强的设定。
+
+### 7.2 这是全空间范数爆破，不是有限点奇性
+
+任何固定紧空间区间只遇到有限个波包；这些波包都光滑存在至 \(t=1\)，并可各自继续局部延拓。
+
+所以本文证明的是
+\[
+\sup_x|u_x(t,x)|\to\infty,
+\]
+没有证明存在一个固定有限 \(x_*\)，使
+\[
+|u_x(t,x_*)|\to\infty.
+\]
+
+这个区别对于理解它与通常讨论的局部奇性形成问题的关系非常重要。
+
+### 7.3 通量的状态域也是明确限定的
+
+构造给出固定开状态域 \(\Omega\) 上的解析、严格双曲、处处常谱系统，并且解留在 \(K\Subset\Omega\)。
+
+如果额外要求 \(f\) 在**整个** \(\mathbb R^3\) 上定义，且在每一个状态点都保持同样三个特征值，那么本文尚未证明这样的全局通量延拓。任意用截断函数延拓通量会破坏常谱性质，不能拿来补这个要求。
+
+---
+
+## 八、一个额外的正结果：二维情形没有这种反例
+
+这也说明三族相互作用在上述构造中有实质作用。
+
+若未知量只有两维，且 \(Df\) 的两个特征值是互异常数 \(\lambda_1,\lambda_2\)，定义
+\[
+h_1(u)=\frac{f(u)-\lambda_2u}{\lambda_1-\lambda_2},
+\qquad
+h_2(u)=\frac{\lambda_1u-f(u)}{\lambda_1-\lambda_2}.
+\]
+则
+\[
+Dh_i=P_i,\qquad h_1+h_2=u,
+\]
+其中 \(P_i\) 是谱投影。
+
+沿经典解，
+\[
+(\partial_t+\lambda_i\partial_x)h_i(u)
+=P_i(\lambda_iI-Df)u_x=0.
+\]
+因此存在精确表示
+\[
+u(t,x)=
+h_1(\varphi(x-\lambda_1t))
++h_2(\varphi(x-\lambda_2t)).
+\]
+只要初始值域位于状态域中的紧集，
+\[
+\|u_x(t)\|_\infty
+\le
+\left(
+\sup_{\varphi(\mathbb R)}\|P_1\|
++\sup_{\varphi(\mathbb R)}\|P_2\|
+\right)\|\varphi'\|_\infty.
+\]
+
+所以，在二维常谱守恒律中，可以直接得到梯度上界；上面的反例使用了三维系统中允许的聚焦共振。
+
+**最终得到的精确结论是：只要求初值具有有界 \(C^1\) 范数，并以整条实线上的梯度 \(L^\infty\) 范数作为判据时，一致有界的解不必具有一致有界的空间梯度。** 对初值导数一致连续、周期或紧支撑数据，以及有限空间点奇性这些更强版本，本次构造没有给出结论。

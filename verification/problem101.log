@@ -1,0 +1,98 @@
+Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+Mathlib 5ed2965256430c3649e86755f9576b54eca72435
+✔ [8924/8944] Built Majda.Basic (5.1s)
+✔ [8925/8944] Built Majda.ImplicitChart (6.6s)
+✔ [8926/8944] Built Majda.Solution (5.0s)
+✔ [8927/8944] Built Majda.Geometry (5.2s)
+✔ [8928/8944] Built Majda.Equations (7.8s)
+✔ [8929/8944] Built Majda.Frame (7.9s)
+✔ [8930/8944] Built Majda.Glue (5.8s)
+✔ [8931/8944] Built Majda.Blowup (5.5s)
+✔ [8932/8944] Built Majda.Spectral (6.4s)
+✔ [8933/8944] Built Majda.Regularity (7.3s)
+✔ [8934/8944] Built Majda.Coercive (5.7s)
+✔ [8935/8944] Built Majda.Flux (5.4s)
+✔ [8936/8944] Built Majda.Catastrophe (5.0s)
+✔ [8937/8944] Built Majda.LocalTime (6.7s)
+✔ [8938/8944] Built Majda.Sobolev (5.6s)
+✔ [8939/8944] Built Majda.Hypotheses (6.1s)
+✔ [8940/8944] Built Majda.CenterRate (5.4s)
+✔ [8941/8944] Built Majda.Counterexample (5.6s)
+✔ [8942/8944] Built Majda.Problem101 (5.6s)
+✔ [8943/8944] Built Majda (4.5s)
+Build completed successfully (8944 jobs).
+PASS: reference determinant, two central rates, and reversed-flux sign check.
+Majda.majda_counterexample :
+  ∃ Ω F,
+    Nonempty (Majda.SystemOn Ω F) ∧
+      Nonempty (Majda.Frame.Certificate Ω F Majda.speed) ∧
+        Majda.AdmissibleFlow Ω F Majda.profile 1 ∧
+          ¬Majda.ExtendsPast F Majda.profile 1 ∧
+            Filter.Tendsto (Majda.derivativeSize Majda.profile) (nhdsWithin 1 (Set.Iio 1)) (nhds ⊤)
+Majda.not_universalNoCatastrophe331 : ¬Majda.UniversalNoCatastrophe331
+Majda.problem10_1 :
+  ∃ G F U K,
+    IsOpen G ∧
+      ContDiffOn ℝ (↑⊤) F G ∧
+        Nonempty (Majda.SystemOn G F) ∧
+          (∀ u ∈ G,
+              ∀ (ξ : ℝ),
+                |ξ| = 1 →
+                  ∀ (μ : ℝ),
+                    (μ ∈ spectrum ℝ (Majda.directionalJacobian F ξ u) ↔ μ = -1 ∨ μ = 0 ∨ μ = 1) ∧
+                      (μ ∈ spectrum ℝ (Majda.directionalJacobian F ξ u) →
+                        Polynomial.rootMultiplicity μ (LinearMap.charpoly (Majda.directionalJacobian F ξ u)) = 1)) ∧
+            Majda.ClassicalFlow F U 1 ∧
+              Majda.SlabRegularity U 1 ∧
+                Majda.BookH2 (U 0) ∧
+                  IsCompact K ∧
+                    K ⊆ G ∧
+                      Set.range (U 0) ⊆ K ∧
+                        (∀ t ∈ Set.Ico 0 1, Set.range (U t) ⊆ K) ∧
+                          (∀ t ∈ Set.Ico 0 1,
+                              MeasureTheory.eLpNorm (Majda.spaceDerivative U t) ⊤ MeasureTheory.volume < ⊤) ∧
+                            Filter.limsup
+                                (fun t => MeasureTheory.eLpNorm (Majda.spaceDerivative U t) ⊤ MeasureTheory.volume)
+                                (nhdsWithin 1 (Set.Iio 1)) =
+                              ⊤
+'Majda.majda_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.not_universalNoCatastrophe331' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.problem10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.exists_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.smooth_root_near_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.vertical_bijective_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.Frame.Certificate.systemOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.Frame.Certificate.directional_charpoly_rootMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Majda.profile_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_mem_bookH2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_slabRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.norm_spaceDerivative_profile_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.norm_timeDerivative_profile_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_catastrophe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_not_extendsPast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked transitive axiom dependencies of 301 Majda declarations.
+replaying Majda
+replaying Majda.Catastrophe
+replaying Majda.Glue
+replaying Majda.Spectral
+replaying Majda.CenterRate
+replaying Majda.Regularity
+replaying Majda.Equations
+replaying Majda.Coercive
+replaying Majda.Blowup
+replaying Majda.Hypotheses
+replaying Majda.Geometry
+replaying Majda.Solution
+replaying Majda.LocalTime
+replaying Majda.Basic
+replaying Majda.Frame
+replaying Majda.Flux
+replaying Majda.Problem101
+replaying Majda.Counterexample
+replaying Majda.ImplicitChart
+replaying Majda.Sobolev
+Checked replay coverage for all 20 project modules.
+PASS: replay of project modules from their imports.

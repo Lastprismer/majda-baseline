@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "duration_ms": 1069423,
+  "agents": {
+    "blowup": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 36,
+      "input_tokens": 1838895,
+      "cached_input_tokens": 1799936,
+      "output_tokens": 9422,
+      "total_tokens": 1848317
+    },
+    "catastrophe": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 39,
+      "input_tokens": 1900869,
+      "cached_input_tokens": 1865344,
+      "output_tokens": 7956,
+      "total_tokens": 1908825
+    },
+    "centerrate": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 24,
+      "input_tokens": 806537,
+      "cached_input_tokens": 788480,
+      "output_tokens": 4103,
+      "total_tokens": 810640
+    },
+    "coercivity": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 16,
+      "input_tokens": 473768,
+      "cached_input_tokens": 461824,
+      "output_tokens": 4528,
+      "total_tokens": 478296
+    },
+    "compactinj": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage_records": 20,
+      "input_tokens": 636717,
+      "cached_input_tokens": 621824,
+      "output_tokens": 2471,
+      "total_tokens": 639188
+    },
+    "correspondence": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage_records": 9,
+      "input_tokens": 389541,
+      "cached_input_tokens": 352768,
+      "output_tokens": 2075,
+      "total_tokens": 391616
+    },
+    "equations": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage_records": 24,
+      "input_tokens": 1025637,
+      "cached_input_tokens": 945152,
+      "output_tokens": 5532,
+      "total_tokens": 1031169
+    },
+    "frame": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage_records": 27,
+      "input_tokens": 1302181,
+      "cached_input_tokens": 1256320,
+      "output_tokens": 5595,
+      "total_tokens": 1307776
+    },
+    "geometry": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 15,
+      "input_tokens": 481361,
+      "cached_input_tokens": 467584,
+      "output_tokens": 2118,
+      "total_tokens": 483479
+    },
+    "glue": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage_records": 26,
+      "input_tokens": 984228,
+      "cached_input_tokens": 917504,
+      "output_tokens": 5952,
+      "total_tokens": 990180
+    },
+    "localtime": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage_records": 32,
+      "input_tokens": 1631743,
+      "cached_input_tokens": 1596288,
+      "output_tokens": 11758,
+      "total_tokens": 1643501
+    },
+    "root": {
+      "model": "gpt-6.2-astra",
+      "effort": "xhigh",
+      "usage_records": 97,
+      "input_tokens": 9387686,
+      "cached_input_tokens": 9248512,
+      "output_tokens": 31326,
+      "total_tokens": 9419012
+    },
+    "sobolev": {
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "usage_records": 33,
+      "input_tokens": 1777205,
+      "cached_input_tokens": 1705472,
+      "output_tokens": 9656,
+      "total_tokens": 1786861
+    },
+    "solution": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 36,
+      "input_tokens": 1622795,
+      "cached_input_tokens": 1564288,
+      "output_tokens": 8677,
+      "total_tokens": 1631472
+    },
+    "spectral": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 40,
+      "input_tokens": 1901437,
+      "cached_input_tokens": 1861120,
+      "output_tokens": 8473,
+      "total_tokens": 1909910
+    },
+    "weakderiv": {
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "usage_records": 27,
+      "input_tokens": 1151805,
+      "cached_input_tokens": 1120512,
+      "output_tokens": 7354,
+      "total_tokens": 1159159
+    }
+  }
+}

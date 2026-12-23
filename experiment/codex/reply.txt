@@ -1,0 +1,32 @@
+**已完成。Lean 4.34.0 与 Mathlib 验证了 Majda 原著第 89 页 (3.31) 末句明确全称断言的反例。** `Majda.majda_counterexample` 无需任何外部数学假设，给出固定通量、固定初值和有限寿命的经典解。`Majda.not_universalNoCatastrophe331` 由此证明该全称断言在一维空间、三分量状态、\(s=2\) 的实例为假。这一个实例足以否定全称断言。[反例存在定理]([workspace]/lean/Majda/Counterexample.lean:73) · [全称断言的否定]([workspace]/lean/Majda/Counterexample.lean:90)
+
+### 内核验证了什么
+
+| 原著要求 | 已证明的结果 |
+|---|---|
+| 系统在开状态域上完全线性退化 | 同一个光滑通量 \(F\) 的实际导数 \(DF\) 具有全域光滑、互相归一化的左右特征标架。在两个单位空间方向上，谱都恰为 \(\{-1,0,1\}\)，各特征场均线性退化。Friedrichs 对称化子在每个紧状态集上满足一致双边界。[系统假设]([workspace]/lean/Majda/Hypotheses.lean:16) · [方向谱]([workspace]/lean/Majda/Spectral.lean:184) |
+| 光滑初值与非逃逸 | 初值满足原书截断定义的 \(H^2_{\mathrm{ul}}\)，包括零至二阶弱导数及对所有平移中心统一的平方积分界。显式解满足 \(u_t+\partial_xF(u)=0\)，全部解值始终留在同一个紧集 \(K\subset\Omega\) 中。[初值定理]([workspace]/lean/Majda/Sobolev.lean:115) · [解的局部 Sobolev 正则性]([workspace]/lean/Majda/LocalTime.lean:242) |
+| 第 81 页的导数灾变 (3.2a) | 对每个 \(0\le t<1\)，\(\|u_t(t)\|_{L^\infty}+\|u_x(t)\|_{L^\infty}\) 有限；当 \(t\uparrow1\)，其左极限为无穷。两个范数都对完整向量取欧氏长度和空间本质上确界。该解在 \((1,0)\) 连局部连续延拓都不存在。[灾变定理]([workspace]/lean/Majda/Catastrophe.lean:139) · [不可延拓性]([workspace]/lean/Majda/Blowup.lean:132) |
+
+爆破可以在固定空间点直接看见。Lean 证明了
+\[
+\lvert u_x(t,0)\rvert_2=\frac{\sqrt2}{1-t},
+\qquad
+\lvert u_t(t,0)\rvert_2=\frac1{1-t}.
+\]
+从单点值到本质上确界这一步也单独得到验证：第三分量空间导数的 \(L^\infty\) 范数精确等于 \(1/(1-t)\)。[中心速率]([workspace]/lean/Majda/CenterRate.lean:15) · [本质上确界]([workspace]/lean/Majda/Blowup.lean:64)
+
+形式化沿用了最终自然语言证明的三个隐式通量方程。我调整了全域选根的论证：先证明参考柱面上的纵向雅可比处处可逆，再利用整个柱面的紧性，把局部逆拼成一个开邻域上的单值光滑通量。这样保留了原命题要求的固定系统，也省去了对数值管宽和压缩常数的依赖。原文中未定义泛型意义的 *typically* 不在本定理的结论范围内。[通量构造]([workspace]/lean/Majda/Flux.lean:29) · [研究记录与原文逐项对应]([workspace]/lean/notes/proof.md)
+
+### 公理审计与复现
+
+从空的项目级构建缓存重建成功，`leanchecker` 随后重放了全部 **19 个项目模块**。两条主定理的传递公理依赖都只有 **`propext`、`Classical.choice`、`Quot.sound`**。项目没有使用 `sorry` 或自定义公理，白名单检查覆盖了 `Majda` 命名空间下的 **299 个声明**。[干净构建日志]([workspace]/lean/logs/clean-build.log) · [内核重放日志]([workspace]/lean/logs/kernel-replay.log) · [公理审计原始输出]([workspace]/lean/logs/axioms.log)
+
+在当前工作区运行以下命令即可复验：
+
+```bash
+cd lean
+./verify
+```
+
+[项目入口与复现说明]([workspace]/lean/README.md)。交付目录约 **115 MiB**，共 **193 个文件**，其中约 **107 MiB** 是可重建的 Lake 中间产物。工作区 `tmp/` 余下 **932 KiB、33 个文件**，可清理。

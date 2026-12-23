@@ -2,9 +2,11 @@
 
 **[主报告 · Main report](majda_1984_resolution.md)**（中文）｜**[English construction](implicit_flux_counterexample.md)**
 
-这组文件记录 AI 研究实验中形成的论证与内部审读。手稿保留当时的判断和研究顺序，文中“本轮”“此前”以及未检索后续解答的说明均指写作当时。以主报告为准。公开选集调整了文件路径，未附原书、旧版 CK 手稿及八次轮廓的探索性证书。内部审读不等于同行评审，本选集不主张文献优先权。
+这组文件记录 AI 研究实验中形成的论证与内部审读。手稿保留当时的判断和研究顺序，文中“本轮”“此前”以及未检索后续解答的说明均指写作当时。以主报告为准。公开选集调整了文件路径，未附原书和全部探索性证书。早期 CK 手稿与第四轮材料见[附件选集](supplement/README.md)。内部审读不等于同行评审，本选集不主张文献优先权。
 
 These historical AI research notes address the universal clause in Majda’s (3.31). The main report, §§1–6, argues that one fixed system and smooth datum give a solution confined to a compact subset of the state domain with $|u_x(t,0)|=\sqrt{2}/(1-t)$ for $0\le t<1$. Section 7 adds compactly supported data. The argument leaves the meaning of “typically” and perturbative stability open. The audits are internal reviews. No priority claim is made.
+
+See the [historical supplements](supplement/README.md) for the early CK argument and the later entropy investigation.
 
 ## 阅读路线 · Reading guide
 
