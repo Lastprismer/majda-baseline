@@ -1,0 +1,11 @@
+/tmp/
+/.tmp/
+/.lean-env
+/lean/logs/
+/literature/
+__pycache__/
+*.py[cod]
+*.pdf
+*.zip
+*.jsonl.zst
+.DS_Store

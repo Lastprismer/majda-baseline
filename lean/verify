@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p logs
+{
+    ./run env lean --version
+    ./run --version
+    git -C .lake/packages/mathlib rev-parse HEAD
+} | tee logs/environment.log
+./run build 2>&1 | tee logs/build.log
+./run env lean scripts/Checks.lean 2>&1 | tee logs/checks.log
+echo 'PASS: reference determinant, two central rates, and reversed-flux sign check.' | tee -a logs/checks.log
+./run env lean scripts/Axioms.lean 2>&1 | tee logs/axioms.log
+LEAN_NUM_THREADS=2 ./run env leanchecker -v Majda 2>&1 | tee logs/kernel-replay.log
+echo 'PASS: replay of project modules from their imports.' | tee -a logs/kernel-replay.log

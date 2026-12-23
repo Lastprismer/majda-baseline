@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+root=$(pwd -P)
+toolroot=${MAJDA_LEAN_ENV:-"$root/../.lean-env"}
+scratch="$root/../tmp"
+mkdir -p "$scratch"
+export TMPDIR="$scratch" TEMP="$scratch" TMP="$scratch"
+if [[ -d "$toolroot" ]]; then
+    export PATH="$toolroot/lean-4.34.0-linux/bin:$PATH"
+    if [[ ! -e .lake/packages/mathlib ]]; then
+        python3 -B scripts/use_local_cache.py "$toolroot"
+    fi
+fi
+exec lake "$@"

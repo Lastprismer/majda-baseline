@@ -1,0 +1,6 @@
+PASS: all hypersurface gradients and radial/tangential Hessian formulas
+PASS: det L0=-1/(2r^2), explicit inverse and its exact Frobenius norm
+PASS: L0 A0=diag(-1,0,1) L0 and the normal derivative
+PASS: Q(theta,n,0)=(-lambda*n), all dyadic contraction inequalities
+PASS: exact conservation-law residuals and center gradient sqrt(2)/(1-t)
+All exact checks passed. Analytic existence and localization use the written proofs.

@@ -1,0 +1,25 @@
+Majda.majda_counterexample :
+  ∃ Ω F,
+    Nonempty (Majda.SystemOn Ω F) ∧
+      Nonempty (Majda.Frame.Certificate Ω F Majda.speed) ∧
+        Majda.AdmissibleFlow Ω F Majda.profile 1 ∧
+          ¬Majda.ExtendsPast F Majda.profile 1 ∧
+            Filter.Tendsto (Majda.derivativeSize Majda.profile) (nhdsWithin 1 (Set.Iio 1)) (nhds ⊤)
+Majda.not_universalNoCatastrophe331 : ¬Majda.UniversalNoCatastrophe331
+'Majda.majda_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.not_universalNoCatastrophe331' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.exists_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.smooth_root_near_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.vertical_bijective_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.Frame.Certificate.systemOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.Frame.Certificate.directional_charpoly_rootMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Majda.profile_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_mem_bookH2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_slabRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.norm_spaceDerivative_profile_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.norm_timeDerivative_profile_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_catastrophe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Majda.profile_not_extendsPast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked transitive axiom dependencies of 299 Majda declarations.

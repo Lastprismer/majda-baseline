@@ -1,0 +1,20 @@
+replaying Majda
+replaying Majda.Catastrophe
+replaying Majda.Glue
+replaying Majda.Spectral
+replaying Majda.CenterRate
+replaying Majda.Regularity
+replaying Majda.Equations
+replaying Majda.Coercive
+replaying Majda.Blowup
+replaying Majda.Hypotheses
+replaying Majda.Geometry
+replaying Majda.Solution
+replaying Majda.LocalTime
+replaying Majda.Basic
+replaying Majda.Frame
+replaying Majda.Flux
+replaying Majda.Counterexample
+replaying Majda.ImplicitChart
+replaying Majda.Sobolev
+PASS: replay of project modules from their imports.
