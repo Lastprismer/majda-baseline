@@ -23,6 +23,10 @@ The first command after `cd` obtains the Mathlib cache. The project selects Lean
 
 The nonextension result concerns the exhibited solution. General uniqueness for every possible solution with the same data is outside this proof. No perturbative stability, genericity, compactly supported variant or global hyperbolicity on all state space is asserted here.
 
+## December 23 comparison
+
+[Problem101.lean](Majda/Problem101.lean) derives `Majda.problem10_1` from the earlier witness. It states the conclusion for the **spatial derivative alone**. It also records the exact directional spectrum and multiplicities. Its helper proves the left limit, which implies the requested limsup. The [comparison guide](../COMPARISON.md) maps each hypothesis. The original proof snapshot is tagged `dec05-proof`. Tags here identify packaged sources, not publication timestamps.
+
 ## 复验
 
 在仓库根目录运行上方三行命令。已有符合版本要求的本地预编译环境时可按上面的说明使用 `MAJDA_LEAN_ENV`。本次生成的日志与 12 月 5 日的历史记录分开存放。请同时审阅定理类型、定义与公理依赖。源码中的开域、初值、紧值域和不可延拓性各有独立的定义，原著页码见[证明笔记](notes/proof.md)。

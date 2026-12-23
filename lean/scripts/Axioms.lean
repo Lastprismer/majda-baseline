@@ -3,8 +3,10 @@ import Lean.Util.CollectAxioms
 
 #check Majda.majda_counterexample
 #check Majda.not_universalNoCatastrophe331
+#check Majda.problem10_1
 #print axioms Majda.majda_counterexample
 #print axioms Majda.not_universalNoCatastrophe331
+#print axioms Majda.problem10_1
 #print axioms Majda.exists_flux
 #print axioms Majda.smooth_root_near_compact
 #print axioms Majda.vertical_bijective_surface

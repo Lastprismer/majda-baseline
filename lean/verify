@@ -5,11 +5,28 @@ mkdir -p logs
 {
     ./run env lean --version
     ./run --version
-    git -C .lake/packages/mathlib rev-parse HEAD
+    expected=$(python3 -B -c 'import json
+with open("lake-manifest.json") as f:
+    print(next(p["rev"] for p in json.load(f)["packages"] if p["name"] == "mathlib"))')
+    actual=$(git -C .lake/packages/mathlib rev-parse HEAD)
+    echo "Mathlib $actual"
+    if [[ "$actual" != "$expected" ]]; then
+        echo "Expected Mathlib $expected from lake-manifest.json" >&2
+        exit 1
+    fi
 } | tee logs/environment.log
 ./run build 2>&1 | tee logs/build.log
 ./run env lean scripts/Checks.lean 2>&1 | tee logs/checks.log
 echo 'PASS: reference determinant, two central rates, and reversed-flux sign check.' | tee -a logs/checks.log
 ./run env lean scripts/Axioms.lean 2>&1 | tee logs/axioms.log
 LEAN_NUM_THREADS=2 ./run env leanchecker -v Majda 2>&1 | tee logs/kernel-replay.log
+python3 -B - <<'PY'
+from pathlib import Path
+modules = {"Majda"} | {"Majda." + p.stem for p in Path("Majda").glob("*.lean")}
+replayed = {line.split()[1] for line in Path("logs/kernel-replay.log").read_text().splitlines()
+            if line.startswith("replaying Majda")}
+if modules != replayed:
+    raise SystemExit(f"Module replay mismatch: {sorted(modules ^ replayed)}")
+print(f"Checked replay coverage for all {len(modules)} project modules.")
+PY
 echo 'PASS: replay of project modules from their imports.' | tee -a logs/kernel-replay.log
